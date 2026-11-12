@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { appEnabled } from "@/lib/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { processPending } from "@/lib/inbox/process";
 import { syncAllMicrosoft } from "@/lib/inbox/microsoft-sync";
@@ -33,6 +34,9 @@ export async function GET(request: Request) {
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
+
+  // The Tapd In app is switched off: the schedule keeps calling, and nothing is read, sorted, or emailed.
+  if (!appEnabled()) return NextResponse.json({ disabled: true });
 
   const job = new URL(request.url).searchParams.get("job");
 

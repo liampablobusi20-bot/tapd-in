@@ -4,8 +4,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Tapd In",
     short_name: "Tapd In",
-    description: "A weekly briefing from your Outlook email and the texts you choose.",
-    start_url: "/dashboard",
+    description: "Custom AI software for small businesses.",
+    start_url: "/",
     display: "standalone",
     background_color: "#faf8f4",
     theme_color: "#24433a",

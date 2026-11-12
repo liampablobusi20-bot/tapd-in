@@ -1,0 +1,27 @@
+// What the public website is called, how to reach us, and whether the Tapd In app is switched on.
+
+export const SITE = {
+  name: "Tapd In",
+  tagline: "Simple software with AI built in, made for how your business actually runs.",
+  location: "Tucson, Arizona",
+  // Change this one place (or set NEXT_PUBLIC_CONTACT_EMAIL) when there's a company address.
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "liampablobusi20@gmail.com",
+};
+
+export const mailto = (subject: string) => `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}`;
+
+// The Tapd In app (sign-in, dashboard, texts, Outlook, billing, admin, and the background jobs behind
+// them) is switched OFF unless TAPDIN_APP is "on". Its code and data are untouched. The public site is a
+// front end only until there are client products for people to sign in to. See docs/TAPDIN-APP.md.
+export const appEnabled = () => process.env.TAPDIN_APP === "on";
+
+const APP_PAGES = ["/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/admin", "/guide", "/security"];
+// Everything the app serves to browsers, phones and other services, except the scheduled jobs, which
+// check the switch themselves so they can answer quietly.
+const APP_FILES = ["/TapdIn.shortcut", "/tapdin-texts.py"];
+
+const under = (pathname: string, prefixes: string[]) => prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+
+export const isAppPage = (pathname: string) => under(pathname, APP_PAGES);
+export const isAppEndpoint = (pathname: string) =>
+  (pathname.startsWith("/api/") && !pathname.startsWith("/api/cron")) || APP_FILES.includes(pathname);

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { btnPrimary, btnSecondary, eyebrow, Wordmark } from "@/components/ui";
+import { mailto } from "@/lib/site";
 import { composeDigest, type DigestMessage, type DigestOwed } from "@/lib/inbox/digest";
 import { owedLabel, owedState } from "@/lib/inbox/owed";
 import { MeetingBriefs } from "@/app/dashboard/meeting-briefs";
 import type { MeetingBrief } from "@/lib/inbox/briefs";
 
 export const metadata: Metadata = {
-  title: "See a sample briefing",
-  description: "A look at what a Tapd In briefing contains, using sample messages.",
+  title: "Our first product: a sample briefing",
+  description: "A look at the AI inbox briefing we built, using sample messages.",
   robots: { index: false },
 };
 
@@ -199,14 +200,14 @@ export default function DemoPage() {
     <div className="min-h-svh">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
         <Wordmark />
-        <Link href="/signup" className={btnPrimary}>
-          Request access
-        </Link>
+        <a href={mailto("Free call")} className={btnPrimary}>
+          Talk to us
+        </a>
       </header>
 
       <main className="mx-auto max-w-3xl px-6 pb-24 pt-8 sm:pt-14">
         <p className="rounded-2xl bg-accent-soft px-5 py-3 text-sm text-accent">
-          Sample data. Every name and message on this page is made up, to show what a briefing looks like.
+          This is the first product we built: an AI briefing of email and texts. Every name and message on this page is made up, to show what it looks like.
         </p>
 
         <p className={`${eyebrow} mt-10`}>Last 7 days</p>
@@ -305,7 +306,7 @@ export default function DemoPage() {
         </section>
 
         <section className="mt-20 rounded-3xl bg-accent px-8 py-12 text-paper sm:px-12">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-paper/60">Setup takes minutes</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-paper/60">How it works</p>
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
             {[
               ["Connect Outlook", "Sign in with Microsoft. Read-only: it can't send, delete or change anything."],
@@ -321,12 +322,9 @@ export default function DemoPage() {
         </section>
 
         <div className="mt-12 flex flex-wrap items-center gap-3">
-          <Link href="/signup" className={btnPrimary}>
-            Request access
-          </Link>
-          <Link href="/guide" className={btnSecondary}>
-            Read the setup guide
-          </Link>
+          <a href={mailto("Something like the briefing")} className={btnPrimary}>
+            Talk about something like this
+          </a>
           <Link href="/" className={btnSecondary}>
             Back to the homepage
           </Link>

@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { Wordmark, btnPrimary } from "@/components/ui";
+import { SITE, mailto } from "@/lib/site";
+
+// The header and footer of the public website.
+export function SiteHeader() {
+  return (
+    <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-6 sm:px-10">
+      <Wordmark />
+      <nav className="flex items-center gap-6 text-sm">
+        <Link href="/#what" className="hidden text-muted transition-colors hover:text-ink sm:inline">
+          What we build
+        </Link>
+        <Link href="/#how" className="hidden text-muted transition-colors hover:text-ink sm:inline">
+          How it works
+        </Link>
+        <Link href="/demo" className="hidden text-muted transition-colors hover:text-ink sm:inline">
+          Our first product
+        </Link>
+        <a href={mailto("Free call")} className={btnPrimary}>
+          Book a free call
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-line px-6 py-8 sm:px-10">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-muted">
+        <span>
+          &copy; {new Date().getFullYear()} {SITE.name} · {SITE.location}
+        </span>
+        <div className="flex flex-wrap gap-6">
+          <a href={`mailto:${SITE.contactEmail}`} className="transition-colors hover:text-ink">
+            {SITE.contactEmail}
+          </a>
+          <a href="/privacy" className="transition-colors hover:text-ink">
+            Privacy Policy
+          </a>
+          <a href="/terms" className="transition-colors hover:text-ink">
+            Terms of Service
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
