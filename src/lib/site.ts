@@ -3,7 +3,6 @@
 export const SITE = {
   name: "Tapd In",
   tagline: "Simple software with AI built in, made for how your business actually runs.",
-  location: "Tucson, Arizona",
   // Change this one place (or set NEXT_PUBLIC_CONTACT_EMAIL) when there's a company address.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "liampablobusi20@gmail.com",
 };

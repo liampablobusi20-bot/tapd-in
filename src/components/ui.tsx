@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// Shared look: warm paper, ink text, one deep-green accent, serif headlines.
+// Shared look: black and white, grey for quiet text, serif headlines.
 export const btnPrimary =
   "inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-opacity hover:opacity-85 disabled:cursor-wait disabled:opacity-50";
 export const btnSecondary =

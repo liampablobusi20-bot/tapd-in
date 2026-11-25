@@ -1,21 +1,24 @@
 @import "tailwindcss";
 
+/* Black and white: white paper, near-black ink, greys for quiet text. Red only for "urgent". */
 :root {
-  --paper: #faf8f4;
+  --paper: #ffffff;
   --card: #ffffff;
-  --ink: #1b1a17;
-  --muted: #6f6a60;
-  --faint: #a39d91;
-  --line: #e8e3d9;
-  --accent: #24433a;
-  --accent-soft: #e7eee9;
-  --alert: #a5432a;
-  --alert-soft: #f7e8e2;
+  --soft: #f5f5f4;
+  --ink: #0a0a0a;
+  --muted: #5f5f5c;
+  --faint: #9b9b97;
+  --line: #e6e6e3;
+  --accent: #0a0a0a;
+  --accent-soft: #efefed;
+  --alert: #b23a2a;
+  --alert-soft: #f9e9e5;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-card: var(--card);
+  --color-soft: var(--soft);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
@@ -36,6 +39,100 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--ink);
   color: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Motion (public site). Everything here is switched off for people who prefer less motion. ---------- */
+
+/* Sections fade up the first time they scroll into view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* The hero headline rises in once on load. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+/* A slow, endless row of words. The list is rendered twice so the loop is seamless. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* The small "live" dot on the example briefing. */
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.live-ping {
+  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* New rows slide into the example briefing. */
+@keyframes slot-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slot-in {
+  animation: slot-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .rise,
+  .slot-in {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  .marquee-track,
+  .live-ping {
+    animation: none;
+  }
 }

@@ -1,0 +1,5 @@
+# Never upload these with "vercel deploy": private sales files, lead lists, mailbox passwords, local notes.
+pitch/
+docs/PLATFORM-DESIGN.md
+.env*
+!.env.example
