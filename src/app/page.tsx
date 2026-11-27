@@ -249,6 +249,12 @@ export default function Home() {
                           </li>
                         ))}
                       </ul>
+                      <a
+                        href={`mailto:${m.email}`}
+                        className="mt-5 break-all border-t border-line pt-4 text-sm text-muted transition-colors hover:text-ink"
+                      >
+                        {m.email}
+                      </a>
                     </div>
                   </article>
                 </Reveal>

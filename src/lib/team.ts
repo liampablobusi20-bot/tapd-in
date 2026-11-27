@@ -6,12 +6,14 @@ export type TeamMember = {
   title: string;
   about: string;
   roles: string[];
+  email: string;
   photo?: string;
 };
 
 export const TEAM: TeamMember[] = [
   {
     name: "Liam",
+    email: "liamotapdin@gmail.com",
     title: "Founder",
     about:
       "Started Tapd In to give small businesses the kind of software big companies take for granted. Builds the tools, works with every client from the first call, and keeps everything simple to use.",
@@ -19,6 +21,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Jacob",
+    email: "jacobutapdin@gmail.com",
     title: "Chief Sales Officer",
     about:
       "The first person most clients talk to. Learns how each business really runs, finds where time gets lost, and makes sure every project starts with a clear plan both sides agree on.",
@@ -26,6 +29,7 @@ export const TEAM: TeamMember[] = [
   },
   {
     name: "Lincoln",
+    email: "lincolndtapdin@gmail.com",
     title: "Chief Financial Officer",
     about:
       "Keeps Tapd In's numbers honest and its pricing fair. Handles billing, budgets and usage-based pricing, so clients only pay for what they actually use.",

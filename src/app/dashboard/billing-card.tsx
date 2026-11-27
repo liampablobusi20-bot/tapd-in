@@ -2,7 +2,7 @@ import { PayButton } from "./billing-parts";
 import { formatPrice } from "@/lib/billing/checkout";
 import type { TrialState } from "@/lib/inbox/trial";
 
-const CONTACT = "mailto:liampablobusi20@gmail.com?subject=Tapd%20In%20subscription";
+const CONTACT = "mailto:liamotapdin@gmail.com?subject=Tapd%20In%20subscription";
 
 // "Plan and billing" in Settings. Nothing is shown to someone with no trial limit.
 export function BillingCard({

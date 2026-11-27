@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Wordmark, btnPrimary } from "@/components/ui";
-import { SITE } from "@/lib/site";
+import { CONTACTS, SITE } from "@/lib/site";
 import { StickyHeader } from "@/components/motion";
 import { TEAM_READY } from "@/lib/team";
 
@@ -36,21 +36,32 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line px-6 py-8 sm:px-10">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-muted">
-        <span>
-          &copy; {new Date().getFullYear()} {SITE.name}
-        </span>
-        <div className="flex flex-wrap gap-6">
-          <a href={`mailto:${SITE.contactEmail}`} className="transition-colors hover:text-ink">
-            {SITE.contactEmail}
-          </a>
+    <footer className="border-t border-line px-6 py-10 sm:px-10">
+      <div className="mx-auto grid max-w-6xl gap-8 text-sm text-muted sm:grid-cols-[1fr_auto] sm:items-end">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-faint">Contact us</p>
+          <ul className="mt-3 grid gap-1.5">
+            {CONTACTS.map((c) => (
+              <li key={c.email}>
+                <span className="text-ink">{c.name}</span>
+                <span className="text-faint"> · {c.role} · </span>
+                <a href={`mailto:${c.email}`} className="break-all transition-colors hover:text-ink">
+                  {c.email}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-wrap items-center gap-6">
           <a href="/privacy" className="transition-colors hover:text-ink">
             Privacy Policy
           </a>
           <a href="/terms" className="transition-colors hover:text-ink">
             Terms of Service
           </a>
+          <span>
+            &copy; {new Date().getFullYear()} {SITE.name}
+          </span>
         </div>
       </div>
     </footer>

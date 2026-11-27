@@ -302,8 +302,8 @@ export default function GuidePage() {
           </div>
           <p className="mt-8 max-w-xl text-[15px] leading-relaxed text-muted">
             Still stuck? Email{" "}
-            <a href="mailto:liampablobusi20@gmail.com" className="font-medium text-ink underline underline-offset-4">
-              liampablobusi20@gmail.com
+            <a href="mailto:liamotapdin@gmail.com" className="font-medium text-ink underline underline-offset-4">
+              liamotapdin@gmail.com
             </a>{" "}
             and say which step you&apos;re on.
           </p>

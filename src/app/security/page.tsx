@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "What Tapd In reads, what it keeps, who processes it, and how you stay in control.",
 };
 
-const CONTACT = "liampablobusi20@gmail.com";
+const CONTACT = "liamotapdin@gmail.com";
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (

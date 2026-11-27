@@ -61,7 +61,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
               ready to use.
             </p>
             <a
-              href="mailto:liampablobusi20@gmail.com?subject=Tapd%20In%20access"
+              href="mailto:liamotapdin@gmail.com?subject=Tapd%20In%20access"
               className={`${btnSecondary} mt-9`}
             >
               Questions? Email us

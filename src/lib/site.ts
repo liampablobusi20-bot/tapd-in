@@ -4,8 +4,15 @@ export const SITE = {
   name: "Tapd In",
   tagline: "Simple software with AI built in, made for how your business actually runs.",
   // Change this one place (or set NEXT_PUBLIC_CONTACT_EMAIL) when there's a company address.
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "liampablobusi20@gmail.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "liamotapdin@gmail.com",
 };
+
+// Shown in the footer and on the privacy policy and terms.
+export const CONTACTS = [
+  { name: "Liam", role: "Founder", email: "liamotapdin@gmail.com" },
+  { name: "Jacob", role: "Sales", email: "jacobutapdin@gmail.com" },
+  { name: "Lincoln", role: "Finance", email: "lincolndtapdin@gmail.com" },
+];
 
 export const mailto = (subject: string) => `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}`;
 

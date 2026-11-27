@@ -3,7 +3,7 @@ import { btnSecondary, eyebrow } from "@/components/ui";
 import type { TrialState } from "@/lib/inbox/trial";
 import { PayButton } from "./billing-parts";
 
-const CONTACT = "mailto:liampablobusi20@gmail.com?subject=Tapd%20In%20subscription";
+const CONTACT = "mailto:liamotapdin@gmail.com?subject=Tapd%20In%20subscription";
 const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
 // A quiet line at the top while on a trial or if something needs attention. Nothing for people
