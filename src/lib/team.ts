@@ -17,7 +17,8 @@ export const TEAM: TeamMember[] = [
     title: "Founder",
     about:
       "Started Tapd In to give small businesses the kind of software big companies take for granted. Builds the tools, works with every client from the first call, and keeps everything simple to use.",
-    roles: ["Software", "AI automation", "Client calls"],
+    roles: ["Software creation", "Head of Operations", "Consumer Relations"],
+    photo: "/team/liam.jpg",
   },
   {
     name: "Jacob",
@@ -26,6 +27,7 @@ export const TEAM: TeamMember[] = [
     about:
       "The first person most clients talk to. Learns how each business really runs, finds where time gets lost, and makes sure every project starts with a clear plan both sides agree on.",
     roles: ["Outreach", "Client calls", "Proposals"],
+    photo: "/team/jacob.jpg",
   },
   {
     name: "Lincoln",
@@ -34,6 +36,7 @@ export const TEAM: TeamMember[] = [
     about:
       "Keeps Tapd In's numbers honest and its pricing fair. Handles billing, budgets and usage-based pricing, so clients only pay for what they actually use.",
     roles: ["Billing", "Pricing", "Budgets"],
+    photo: "/team/lincoln.jpg",
   },
 ];
 

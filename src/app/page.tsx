@@ -226,8 +226,8 @@ export default function Home() {
                     <div className="flex h-24 items-start justify-end bg-ink px-7 pt-5 text-paper">
                       <span className="font-display text-xl tracking-tight">Tapd In</span>
                     </div>
-                    <div className="-mt-12 px-7">
-                      <div className="h-24 w-24 overflow-hidden rounded-full border-[5px] border-card bg-accent-soft">
+                    <div className="-mt-14 px-7">
+                      <div className="h-28 w-28 overflow-hidden rounded-full border-[5px] border-card bg-accent-soft">
                         {m.photo ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={m.photo} alt={`${m.name}, ${m.title}`} className="h-full w-full object-cover" />
