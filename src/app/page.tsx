@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { btnPrimary, btnSecondary, eyebrow } from "@/components/ui";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { SITE, mailto } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { LiveBriefing, Marquee, Reveal } from "@/components/motion";
+import { TEAM, TEAM_READY } from "@/lib/team";
 
 export const metadata: Metadata = {
   title: `${SITE.name}: custom AI software for small businesses`,
   description:
-    "We build simple, affordable dashboards, automations and customer portals with AI built in, so your team always knows what needs doing. Fixed prices, built in weeks.",
+    "We build simple, affordable dashboards, automations and customer portals with AI built in, so your team always knows what needs doing. You only pay for what you use, and it's built in weeks.",
 };
 
 const offers = [
@@ -36,9 +37,9 @@ const offers = [
 
 const steps = [
   { n: "01", title: "A free 20-minute call", body: "Tell us what slows your business down. No pitch and no jargon." },
-  { n: "02", title: "A fixed price in writing", body: "A one-page plan with exactly what's included, what it costs, and how long it takes." },
+  { n: "02", title: "A clear plan in writing", body: "A one-page plan with exactly what's included, how pricing works, and how long it takes." },
   { n: "03", title: "Built in weeks", body: "You see it working as we go, and your team tries it before it's finished." },
-  { n: "04", title: "We stay on call", body: "A small monthly plan covers hosting, fixes and changes, so it keeps working." },
+  { n: "04", title: "Pay for what you use", body: "Usage-based pricing covers hosting, AI and fixes, so you never pay for software sitting idle." },
 ];
 
 const foundations = [
@@ -70,7 +71,7 @@ const faqs = [
   },
   {
     q: "How much does it cost?",
-    a: "It depends on what you need, so we don't guess. After a free call you get a fixed price in writing. If the plan changes, we agree the change and the cost first.",
+    a: "Pricing is usage-based, so you only pay for what you actually use. After a free call you get a one-page plan showing how pricing works and roughly what to expect each month. If the plan changes, we agree the change first.",
   },
 ];
 
@@ -91,14 +92,14 @@ export default function Home() {
               nothing slips. No jargon and no giant invoice.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a href={mailto("Free call")} className={`${btnPrimary} px-7 py-3.5 text-[15px]`}>
+              <a href="/book" className={`${btnPrimary} px-7 py-3.5 text-[15px]`}>
                 Book a free 20-minute call
               </a>
               <Link href="/demo" className={`${btnSecondary} px-7 py-3.5 text-[15px]`}>
                 See something we built
               </Link>
             </div>
-            <p className="mt-6 text-sm text-faint">Fixed prices · Built in weeks</p>
+            <p className="mt-6 text-sm text-faint">Pay for what you use · Built in weeks</p>
           </div>
 
           <LiveBriefing />
@@ -210,6 +211,52 @@ export default function Home() {
           </Reveal>
         </section>
 
+        {TEAM_READY && (
+          <section id="team" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-20 sm:px-10 sm:pb-28">
+            <Reveal>
+              <p className={eyebrow}>Meet the team</p>
+              <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
+                The people you&apos;ll <span className="italic">actually talk to.</span>
+              </h2>
+            </Reveal>
+            <div className="mt-12 grid gap-5 md:grid-cols-3">
+              {TEAM.map((m, i) => (
+                <Reveal key={m.title} delay={i * 110}>
+                  <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card">
+                    <div className="flex h-24 items-start justify-end bg-ink px-7 pt-5 text-paper">
+                      <span className="font-display text-xl tracking-tight">Tapd In</span>
+                    </div>
+                    <div className="-mt-12 px-7">
+                      <div className="h-24 w-24 overflow-hidden rounded-full border-[5px] border-card bg-accent-soft">
+                        {m.photo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={m.photo} alt={`${m.name}, ${m.title}`} className="h-full w-full object-cover" />
+                        ) : (
+                          <span aria-hidden className="flex h-full w-full items-center justify-center font-display text-5xl">
+                            {m.name.charAt(0)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex flex-1 flex-col px-7 pb-7 pt-4">
+                      <h3 className="font-display text-3xl tracking-tight">{m.name}</h3>
+                      <p className="mt-1 text-sm font-medium text-muted">{m.title}</p>
+                      <p className="mt-5 border-t border-line pt-5 leading-relaxed text-muted">{m.about}</p>
+                      <ul className="mt-auto flex flex-wrap gap-2 pt-6" aria-label={`${m.name}'s role`}>
+                        {m.roles.map((r) => (
+                          <li key={r} className="rounded-full border border-ink px-3 py-1 text-[13px] font-medium">
+                            {r}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="border-y border-line bg-soft px-6 py-20 sm:px-10 sm:py-24">
           <div className="mx-auto max-w-6xl">
             <p className={eyebrow}>Who it&apos;s for</p>
@@ -254,7 +301,7 @@ export default function Home() {
               </p>
               <div className="mt-10">
                 <a
-                  href={mailto("Free call")}
+                  href="/book"
                   className="inline-flex items-center justify-center rounded-full bg-paper px-8 py-3.5 text-[15px] font-medium text-ink transition-opacity hover:opacity-90"
                 >
                   Book a free call

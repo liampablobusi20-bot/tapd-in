@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Wordmark, btnPrimary } from "@/components/ui";
-import { SITE, mailto } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { StickyHeader } from "@/components/motion";
+import { TEAM_READY } from "@/lib/team";
 
 // The header and footer of the public website.
 export function SiteHeader() {
@@ -16,10 +17,15 @@ export function SiteHeader() {
           <Link href="/#how" className="hidden text-muted transition-colors hover:text-ink sm:inline">
             How it works
           </Link>
+          {TEAM_READY && (
+            <Link href="/#team" className="hidden text-muted transition-colors hover:text-ink sm:inline">
+              Team
+            </Link>
+          )}
           <Link href="/demo" className="hidden text-muted transition-colors hover:text-ink sm:inline">
             Our first product
           </Link>
-          <a href={mailto("Free call")} className={btnPrimary}>
+          <a href="/book" className={btnPrimary}>
             Book a free call
           </a>
         </nav>

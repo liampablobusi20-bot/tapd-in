@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { btnPrimary, btnSecondary, eyebrow, Wordmark } from "@/components/ui";
-import { mailto } from "@/lib/site";
 import { composeDigest, type DigestMessage, type DigestOwed } from "@/lib/inbox/digest";
 import { owedLabel, owedState } from "@/lib/inbox/owed";
 import { MeetingBriefs } from "@/app/dashboard/meeting-briefs";
@@ -200,7 +199,7 @@ export default function DemoPage() {
     <div className="min-h-svh">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
         <Wordmark />
-        <a href={mailto("Free call")} className={btnPrimary}>
+        <a href="/book" className={btnPrimary}>
           Talk to us
         </a>
       </header>
@@ -322,7 +321,7 @@ export default function DemoPage() {
         </section>
 
         <div className="mt-12 flex flex-wrap items-center gap-3">
-          <a href={mailto("Something like the briefing")} className={btnPrimary}>
+          <a href="/book" className={btnPrimary}>
             Talk about something like this
           </a>
           <Link href="/" className={btnSecondary}>
