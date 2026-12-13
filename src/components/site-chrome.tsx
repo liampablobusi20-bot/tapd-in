@@ -53,6 +53,9 @@ export function SiteFooter() {
           </ul>
         </div>
         <div className="flex flex-wrap items-center gap-6">
+          <a href="/settings" className="transition-colors hover:text-ink">
+            Settings
+          </a>
           <a href="/privacy" className="transition-colors hover:text-ink">
             Privacy Policy
           </a>

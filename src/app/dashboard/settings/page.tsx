@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { ensureInboxToken } from "@/lib/actions/inbox";
 import { createAdminClient } from "@/lib/supabase/admin";
 import Link from "next/link";
+import { AddToHomeScreenButton } from "@/components/add-to-home-screen-button";
 import { btnPrimary, btnSecondary, eyebrow } from "@/components/ui";
 import { CategoryForm, CopyAddress, NameForm, RemoveButton } from "../inbox-forms";
 import { ContactForm, KeyMaker, RemoveItem, SuggestionRow, SuggestionsToggle } from "../texts-forms";
@@ -386,6 +387,14 @@ export default async function SettingsPage({
         <p className="mt-1.5 max-w-lg text-muted">Used to greet you at the top of your briefing.</p>
         <div className={card}>
           <NameForm defaultValue={profile?.display_name ?? ""} />
+        </div>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="text-lg font-semibold tracking-tight">Home screen</h2>
+        <p className="mt-1.5 max-w-lg text-muted">Put Tapd In on your phone so it opens like an app.</p>
+        <div className={card}>
+          <AddToHomeScreenButton />
         </div>
       </section>
 
