@@ -12,7 +12,7 @@ const steps: [string, string][] = [
   ["Open Tapd In on the iPhone", "In Safari, signed in. Go to Settings → Set up texts on your iPhone."],
   ["Make and copy your private address", "Tap the button, then Copy address. Keep it private."],
   ["Shortcuts app → Automation → + → Message", "Blue and pink icon. Automation tab at the bottom."],
-  ["Sender → Choose", "Tick every business contact (clients, crew, vendors). Tap Done. Only people saved in Contacts can be picked."],
+  ["Sender → Choose", "Tick every business contact (customers, crew, suppliers). Tap Done. Only people saved in Contacts can be picked."],
   ["Run Immediately", "Not Run After Confirmation. Turn Notify When Run off. Tap Next."],
   ["Create New Shortcut → Get Contents of URL", "Search for it and tap it."],
   ["Tap the blue URL → paste your address", "Then tap the small arrow to show more options."],

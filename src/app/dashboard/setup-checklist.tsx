@@ -39,13 +39,13 @@ export function SetupChecklist({ connected, topics, texts }: { connected: boolea
           </div>
         </Step>
         <Step done={topics} title="Choose how it&apos;s sorted">
-          Topics like Clients, Team, and Vendors. <SuggestedTopicsButton />, or make your own in{" "}
+          Topics like Customers, Crew, and Suppliers. <SuggestedTopicsButton />, or make your own in{" "}
           <Link href="/dashboard/settings" className="underline underline-offset-4">
             Settings
           </Link>
           .
         </Step>
-        <Step done={texts} title="Add the people whose texts count (optional)">
+        <Step done={texts} title="Add your customers, crew and suppliers (optional)">
           Only texts from people you pick are ever sent.{" "}
           <Link href="/dashboard/settings" className="underline underline-offset-4">
             Add people

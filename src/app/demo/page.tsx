@@ -3,12 +3,13 @@ import Link from "next/link";
 import { btnPrimary, btnSecondary, eyebrow, Wordmark } from "@/components/ui";
 import { composeDigest, type DigestMessage, type DigestOwed } from "@/lib/inbox/digest";
 import { owedLabel, owedState } from "@/lib/inbox/owed";
+import { appEnabled } from "@/lib/site";
 import { MeetingBriefs } from "@/app/dashboard/meeting-briefs";
 import type { MeetingBrief } from "@/lib/inbox/briefs";
 
 export const metadata: Metadata = {
-  title: "Our first product: a sample briefing",
-  description: "A look at the AI inbox briefing we built, using sample messages.",
+  title: "A sample briefing for a contractor",
+  description: "What Tapd In shows a contractor each week, using made-up customers, crew and suppliers.",
   robots: { index: false },
 };
 
@@ -34,81 +35,81 @@ const items: Item[] = [
     iso: "2026-10-23T19:00:00Z",
     when: "Fri, Oct 23",
     source: "email",
-    topic: "Clients",
+    topic: "Customers",
     urgent: true,
     waiting: true,
-    summary: "The revised Harbor contract needs your signature by Friday, or the 12% discount expires.",
+    summary: "The signed contract for the Harbor remodel is due Friday, or the 12% materials discount expires.",
   },
   {
     who: "Marcus Lee",
     iso: "2026-10-23T17:00:00Z",
     when: "Fri, Oct 23",
     source: "text",
-    topic: "Team",
+    topic: "Crew",
     urgent: true,
     waiting: true,
-    summary: "The crane inspection failed this morning. He wants approval to reschedule and asks who to call.",
+    summary: "The city inspection failed this morning. He wants approval to reschedule and asks who to call.",
     count: 4,
     whole:
-      "Marcus reported the crane inspection failed and asked to move the pour to Monday. He later said the inspector can return Monday at 7am, and that the concrete supplier agreed to hold the order. He's waiting for your go-ahead.",
-  },
-  {
-    who: "Priya Shah",
-    iso: "2026-10-22T19:00:00Z",
-    when: "Thu, Oct 22",
-    source: "email",
-    topic: "Clients",
-    waiting: true,
-    summary: "Asked to move the quarterly review from the 21st to the 24th and sent two possible times.",
+      "Marcus reported the rough-in inspection failed and asked to move the pour to Monday. He later said the inspector can return Monday at 7am, and that the concrete supplier agreed to hold the order. He's waiting for your go-ahead.",
   },
   {
     who: "Sam Ortiz",
+    iso: "2026-10-22T18:00:00Z",
+    when: "Thu, Oct 22",
+    source: "text",
+    topic: "Customers",
+    waiting: true,
+    summary: "Asked if you can also add two outlets in the garage while you're there, and wants a price before Monday.",
+  },
+  {
+    who: "Priya Shah",
     iso: "2026-10-17T18:00:00Z",
     when: "Sat, Oct 17",
     source: "text",
-    topic: "Clients",
+    topic: "Customers",
     waiting: true,
-    summary: "Still waiting on your go-ahead for the Henderson job. The crew is on hold until they hear from you.",
+    summary: "Still waiting on your go-ahead for the Henderson job. Her schedule is on hold until she hears from you.",
   },
   {
     who: "Alvaro Reyes",
     iso: "2026-10-22T16:00:00Z",
     when: "Thu, Oct 22",
     source: "text",
-    topic: "Vendors",
-    summary: "Asking for the total on the water filtration quote and whether it includes installation.",
+    topic: "Suppliers",
+    summary: "Asking for the total on the water heater order and whether it includes delivery.",
   },
   {
-    who: "Harbor Print",
+    who: "Ace Supply",
     iso: "2026-10-21T19:00:00Z",
     when: "Wed, Oct 21",
     source: "email",
-    topic: "Vendors",
-    summary: "Proofs are approved and the order ships Thursday. The invoice is $4,180, due in 30 days.",
+    topic: "Suppliers",
+    summary: "Your order ships Thursday. The invoice is $4,180, due in 30 days.",
   },
   {
     who: "Jenna Cole",
     iso: "2026-10-21T16:00:00Z",
     when: "Wed, Oct 21",
     source: "email",
-    topic: "Team",
-    summary: "Sent the updated hiring plan for Q1. Wants your comments before Tuesday's leadership meeting.",
+    topic: "Money & paperwork",
+    summary: "Sent the updated insurance certificate. It expires in January, so she wants the renewal date on your calendar.",
   },
 ];
 
-const topics = ["Clients", "Team", "Vendors"];
+const topics = ["Customers", "Crew", "Suppliers", "Money & paperwork"];
 
 // What others promised. The page and the email both count from the same Monday.
 const owedItems: (DigestOwed & { who: string })[] = [
-  { who: "Harbor Print", sender_name: "Harbor Print", sender_address: null, promise: "send the corrected invoice", promise_due: "2026-10-23" },
-  { who: "Jenna Cole", sender_name: "Jenna Cole", sender_address: null, promise: "send the final hiring plan", promise_due: "2026-10-27" },
+  { who: "Ace Supply", sender_name: "Ace Supply", sender_address: null, promise: "send the corrected invoice", promise_due: "2026-10-23" },
+  { who: "Jordan Lee", sender_name: "Jordan Lee", sender_address: null, promise: "send the signed lien waiver", promise_due: "2026-10-27" },
 ];
 // The page and the sample email both measure waiting from the same moment.
 const DEMO_NOW = Date.parse("2026-10-26T07:00:00Z");
 const meetings: MeetingBrief[] = [
   {
     id: "m1",
-    subject: "Contract review",
+    subject: "Walkthrough: Harbor remodel",
     startIso: "2026-10-26T20:00:00Z",
     endIso: "2026-10-26T21:00:00Z",
     invited: 3,
@@ -149,7 +150,7 @@ const toDigest = (item: Item): DigestMessage => ({
 });
 const digestMessages: DigestMessage[] = items.map(toDigest);
 const digest = composeDigest({
-  name: "Ava",
+  name: "Ray",
   categories: topics.map((name, i) => ({ id: name, name, sort_order: i })),
   messages: digestMessages,
   waiting: waiting.map(toDigest),
@@ -199,21 +200,21 @@ export default function DemoPage() {
     <div className="min-h-svh">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
         <Wordmark />
-        <a href="/book" className={btnPrimary}>
-          Talk to us
+        <a href={appEnabled() ? "/signup" : "/book"} className={btnPrimary}>
+          {appEnabled() ? "Request access" : "Talk to us"}
         </a>
       </header>
 
       <main className="mx-auto max-w-3xl px-6 pb-24 pt-8 sm:pt-14">
         <p className="rounded-2xl bg-accent-soft px-5 py-3 text-sm text-accent">
-          This is the first product we built: an AI briefing of email and texts. Every name and message on this page is made up, to show what it looks like.
+          This is what a contractor sees each week. Every name and message on this page is made up, to show what it looks like.
         </p>
 
         <p className={`${eyebrow} mt-10`}>Last 7 days</p>
-        <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">Ava, here&apos;s your week.</h1>
+        <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">Ray, here&apos;s your week.</h1>
         <p className="mt-6 text-muted">
           <span className="font-medium text-accent">{waiting.length} waiting on you</span> · <span className="font-medium">{owedItems.length} owed to you</span> ·{" "}
-          {items.length} messages sorted from Outlook and texts
+          {items.length} messages sorted from email and texts
           {urgent.length > 0 && (
             <>
               {" "}
@@ -226,7 +227,7 @@ export default function DemoPage() {
           <div>
             <MeetingBriefs briefs={meetings} now={DEMO_NOW} linkPeople={false} />
             <p className="mt-3 text-xs text-faint">
-              Optional. Before a meeting, Tapd In shows what you know about who is coming. Nothing from your calendar is stored.
+              Optional. Before a walkthrough or meeting, Tapd In shows what you know about who is coming. Nothing from your calendar is stored.
             </p>
           </div>
           <section>
@@ -237,7 +238,7 @@ export default function DemoPage() {
               ))}
             </ul>
             <p className="mt-3 text-xs text-faint">
-              Tapd In notices who is waiting on a reply from you. They drop off once you answer in Outlook, or when you tap Done.
+              Tapd In notices who is waiting on a reply from you, including requests like &ldquo;can you also&hellip;&rdquo;. They drop off once you answer, or when you tap Done.
             </p>
           </section>
           <section>
@@ -266,7 +267,7 @@ export default function DemoPage() {
                 );
               })}
             </ul>
-            <p className="mt-3 text-xs text-faint">Promises people made to you that are late or due soon. Nudge opens a message you can edit and send.</p>
+            <p className="mt-3 text-xs text-faint">Promises people made to you that are late or due soon, like a supplier&apos;s invoice or a sub&apos;s paperwork. Nudge opens a message you can edit and send.</p>
           </section>
           {urgent.length > 0 && (
             <section>
@@ -308,9 +309,9 @@ export default function DemoPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-paper/60">How it works</p>
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
             {[
-              ["Connect Outlook", "Sign in with Microsoft. Read-only: it can't send, delete or change anything."],
-              ["Pick your texts", "On your iPhone, choose whose texts count. Everyone else's stay on your phone."],
-              ["Read it Monday", "One briefing for the week, with anything urgent at the top."],
+              ["Build your list", "Add the customers, crew and suppliers whose texts count. Everyone else's stay on your phone."],
+              ["Set up your iPhone", "Download our shortcut or follow the guide. About ten minutes, once, with no new number."],
+              ["Read it over coffee", "One briefing, with anything urgent at the top. The whole week arrives by email on Monday."],
             ].map(([title, body]) => (
               <div key={title}>
                 <h3 className="font-display text-2xl tracking-tight">{title}</h3>
@@ -321,8 +322,8 @@ export default function DemoPage() {
         </section>
 
         <div className="mt-12 flex flex-wrap items-center gap-3">
-          <a href="/book" className={btnPrimary}>
-            Talk about something like this
+          <a href={appEnabled() ? "/signup" : "/book"} className={btnPrimary}>
+            {appEnabled() ? "Request access" : "Talk about something like this"}
           </a>
           <Link href="/" className={btnSecondary}>
             Back to the homepage

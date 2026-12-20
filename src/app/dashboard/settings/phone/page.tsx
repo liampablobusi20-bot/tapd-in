@@ -139,18 +139,16 @@ export default async function PhoneGuidePage() {
         </p>
       </section>
 
-      <details className="mt-12">
-        <summary className="cursor-pointer text-sm font-medium text-muted hover:text-ink">Experimental: a one-tap shortcut</summary>
-        <div className="mt-4 rounded-3xl border border-line bg-card p-6">
-          <p className="max-w-md text-sm leading-relaxed text-muted">
-            We&apos;re testing a ready-made shortcut that lets you manage the list inside Tapd In instead of Shortcuts. It isn&apos;t reliable
-            yet, so use the steps above for now.
-          </p>
-          <a href="/TapdIn.shortcut" className="mt-4 inline-flex rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink hover:border-ink/30">
-            Add the experimental shortcut
-          </a>
-        </div>
-      </details>
+      <section className={card}>
+        <p className="font-medium">Download the shortcut</p>
+        <p className="mt-1 max-w-md text-sm leading-relaxed text-muted">
+          A ready-made shortcut that lets you manage your list inside Tapd In instead of Shortcuts. It&apos;s experimental and isn&apos;t reliable yet, so if it
+          doesn&apos;t work for you, the steps above always do.
+        </p>
+        <a href="/TapdIn.shortcut" className="mt-4 inline-flex rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper hover:opacity-85">
+          Download the shortcut
+        </a>
+      </section>
 
       {easy && (
         <section className="mt-12">

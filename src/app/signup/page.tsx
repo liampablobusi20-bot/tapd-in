@@ -8,7 +8,7 @@ export default function SignupPage() {
       <div className="w-full max-w-sm rounded-3xl border border-line bg-card p-8 shadow-[0_1px_2px_rgba(27,26,23,0.04),0_12px_32px_-12px_rgba(27,26,23,0.12)]">
         <h1 className="font-display text-3xl tracking-tight">Request access</h1>
         <p className="mt-1.5 text-sm text-muted">
-          Create an account and we&apos;ll switch your briefing on.
+          Create an account and we&apos;ll switch your briefing on. Built for contractors and subcontractors.
         </p>
         <div className="mt-6">
           <SignupForm />

@@ -4,7 +4,7 @@ import { btnPrimary, btnSecondary, eyebrow, Wordmark } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Setup guide",
-  description: "Step by step: connect Outlook, choose your topics, and add your texts.",
+  description: "Step by step for contractors: connect Outlook, choose your topics, and add your customers, crew and suppliers.",
 };
 
 // Screenshots taken on an iPhone go in /public/guide and are listed here by step
@@ -91,7 +91,7 @@ export default function GuidePage() {
         <p className={eyebrow}>Setup guide</p>
         <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">From sign-up to your first briefing.</h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-          Connect Outlook, choose your topics, and add the texts that matter. Plan on about 20 minutes, and you only do it once.
+          Connect your email, choose your topics, and add the customers, crew and suppliers whose texts matter. Plan on about 20 minutes, and you only do it once.
         </p>
 
         <nav className="mt-10 flex flex-wrap gap-2">
@@ -159,7 +159,7 @@ export default function GuidePage() {
 
         <Part id="topics" label="Part 2" title="Choose your topics">
           <p className={p}>
-            Topics are the headings your briefing is sorted under, like Clients, Team, or Vendors. Give each one a short description so messages land in the
+            Topics are the headings your briefing is sorted under, like Customers, Crew, or Suppliers. Give each one a short description so messages land in the
             right place.
           </p>
           <ol className="mt-6 flex flex-col gap-4">
@@ -168,7 +168,7 @@ export default function GuidePage() {
             </Step>
             <Step n="02" title="Add three to five topics">
               Type a name, then a few words on what belongs there, and tap <strong className="font-semibold text-ink">Add topic</strong>. For example:{" "}
-              <em>Clients, customers and prospects; Team, staff and scheduling; Vendors, suppliers and invoices.</em>
+              <em>Customers, homeowners and builders you quote for; Crew, helpers and subs on your jobs; Suppliers, material orders and deliveries.</em>
             </Step>
             <Step n="03" title="Adjust any time">
               Remove a topic with <strong className="font-semibold text-ink">Remove</strong>. Messages that don&apos;t fit anywhere appear under <em>Other</em>.
@@ -179,8 +179,8 @@ export default function GuidePage() {
 
         <Part id="texts" label="Part 3" title="Add your texts">
           <p className={p}>
-            You choose the people whose texts count as business. Texts from everyone else stay on your phone and never reach Tapd In. Do this part on your
-            iPhone.
+            You choose the customers, crew and suppliers whose texts count as business. Texts from everyone else stay on your phone and never reach Tapd In. Do
+            this part on your iPhone.
           </p>
           <Callout>
             Allow about ten minutes. Anyone you add later takes about a minute: add them as a sender (step 4 below), and give them a name in Tapd In.
@@ -203,6 +203,17 @@ export default function GuidePage() {
             <strong className="font-semibold text-ink">Make my private address</strong>, then <strong className="font-semibold text-ink">Copy address</strong>. It&apos;s shown only
             once, and it&apos;s how your phone sends texts to your account, so keep it to yourself.
           </p>
+
+          <div className="mt-12 rounded-3xl border border-line bg-card p-6 sm:p-7">
+            <p className="font-semibold tracking-tight">Want a head start? Download the shortcut.</p>
+            <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-muted">
+              Open this page on your iPhone and tap the button to add our ready-made shortcut. It&apos;s experimental. If it doesn&apos;t work for you, the steps below
+              always do.
+            </p>
+            <a href="/TapdIn.shortcut" className={`${btnPrimary} mt-4`}>
+              Download the shortcut
+            </a>
+          </div>
 
           <h3 className="mt-12 text-lg font-semibold tracking-tight">C. Build the automation on your iPhone</h3>
           <p className={`${p} mt-2`}>Open the Shortcuts app (blue and pink icon) and follow these steps in order.</p>

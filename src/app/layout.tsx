@@ -15,9 +15,9 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Tapd In: custom AI software for small businesses",
+  title: "Tapd In: customer texts and email, sorted, for contractors",
   description:
-    "We build simple, affordable dashboards, automations and customer portals with AI built in, so your team always knows what needs doing.",
+    "Know who's waiting on you, who owes you, and what can't wait. Built for contractors and subcontractors.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [

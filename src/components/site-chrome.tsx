@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { Wordmark, btnPrimary } from "@/components/ui";
-import { CONTACTS, SITE } from "@/lib/site";
+import { CONTACTS, SITE, appEnabled } from "@/lib/site";
 import { StickyHeader } from "@/components/motion";
 import { TEAM_READY } from "@/lib/team";
 
 // The header and footer of the public website.
 export function SiteHeader() {
+  const app = appEnabled();
   return (
     <StickyHeader>
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 sm:px-10">
         <Wordmark />
         <nav className="flex items-center gap-6 text-sm">
           <Link href="/#what" className="hidden text-muted transition-colors hover:text-ink sm:inline">
-            What we build
+            What it does
           </Link>
           <Link href="/#how" className="hidden text-muted transition-colors hover:text-ink sm:inline">
             How it works
@@ -23,11 +24,22 @@ export function SiteHeader() {
             </Link>
           )}
           <Link href="/demo" className="hidden text-muted transition-colors hover:text-ink sm:inline">
-            Our first product
+            Sample briefing
           </Link>
-          <a href="/book" className={btnPrimary}>
-            Book a free call
-          </a>
+          {app && (
+            <Link href="/login" className="text-muted transition-colors hover:text-ink">
+              Log in
+            </Link>
+          )}
+          {app ? (
+            <a href="/signup" className={btnPrimary}>
+              Request access
+            </a>
+          ) : (
+            <a href="/book" className={btnPrimary}>
+              Book a free call
+            </a>
+          )}
         </nav>
       </header>
     </StickyHeader>
@@ -53,6 +65,11 @@ export function SiteFooter() {
           </ul>
         </div>
         <div className="flex flex-wrap items-center gap-6">
+          {appEnabled() && (
+            <a href="/guide" className="transition-colors hover:text-ink">
+              Setup guide
+            </a>
+          )}
           <a href="/settings" className="transition-colors hover:text-ink">
             Settings
           </a>
