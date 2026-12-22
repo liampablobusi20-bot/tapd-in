@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: "Tapd In",
-  tagline: "Customer texts and email, sorted, for contractors and subcontractors.",
+  tagline: "Customer texts and email, sorted, for small businesses that run on texts.",
   // Change this one place (or set NEXT_PUBLIC_CONTACT_EMAIL) when there's a company address.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "liamotapdin@gmail.com",
 };

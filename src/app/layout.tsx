@@ -15,9 +15,9 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Tapd In: customer texts and email, sorted, for contractors",
+  title: "Tapd In: customer texts and email, sorted, for small businesses",
   description:
-    "Know who's waiting on you, who owes you, and what can't wait. Built for contractors and subcontractors.",
+    "Know who's waiting on you, who owes you, and what can't wait. Built for small businesses that run on texts.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [

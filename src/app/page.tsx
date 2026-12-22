@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = {
   title: `${SITE.name}: know who's waiting on you, before they call twice`,
   description:
-    "Tapd In reads the texts and emails from the customers, crew and suppliers you choose, and tells contractors and subcontractors who is waiting on them, who owes them, and what can't wait.",
+    "Tapd In reads the texts and emails from the customers, staff and suppliers you choose, and tells small business owners who is waiting on them, who owes them, and what can't wait.",
 };
 
 const features = [
@@ -22,12 +22,12 @@ const features = [
   },
   {
     title: "Owed to you",
-    body: "Promises people made to you: the supplier's corrected invoice, the sub's lien waiver, the customer's deposit. Late ones are flagged, with a nudge ready to send.",
+    body: "Promises people made to you: the supplier's corrected invoice, a vendor's paperwork, a customer's deposit. Late ones are flagged, with a nudge ready to send.",
     good: "Chasing paperwork and payment",
   },
   {
     title: "Your people, in one place",
-    body: "Every customer, crew member and supplier, with their texts and emails side by side. Open a name and see where things stand before you call.",
+    body: "Every customer, team member and supplier, with their texts and emails side by side. Open a name and see where things stand before you call.",
     good: "Calling back without scrolling through threads",
   },
   {
@@ -41,7 +41,7 @@ const steps = [
   {
     n: "01",
     title: "Build your list",
-    body: "Add the customers, crew and suppliers whose texts count. Paste a whole list from a spreadsheet in one go.",
+    body: "Add the customers, team and suppliers whose texts count. Paste a whole list from a spreadsheet in one go.",
   },
   {
     n: "02",
@@ -62,7 +62,7 @@ const principles = [
   { title: "Written by an AI, said plainly", body: "Summaries come from Claude, an AI model from Anthropic. You reply from your own phone and inbox, as you always have." },
 ];
 
-const audiences = ["General contractors", "Subcontractors", "Electricians", "Plumbers", "HVAC", "Roofers", "Painters", "Remodelers"];
+const audiences = ["Contractors", "Landscapers", "Cleaning services", "Property managers", "Salons & studios", "Pool services", "Repair shops", "Photographers"];
 
 const faqs = [
   {
@@ -83,10 +83,10 @@ const faqs = [
   },
   {
     q: "What does it cost?",
-    a: "We're onboarding a small group of contractors right now and pricing is usage-based, so you only pay for what you use. Ask for access and we'll tell you exactly what to expect before you pay anything.",
+    a: "We're onboarding a small group of small businesses right now and pricing is usage-based, so you only pay for what you use. Ask for access and we'll tell you exactly what to expect before you pay anything.",
   },
   {
-    q: "Can you build something else for my trade?",
+    q: "Can you build something else for my business?",
     a: "Maybe. We're a small team that builds custom tools too. Book a free call and tell us what eats your week.",
   },
 ];
@@ -112,12 +112,12 @@ export default async function Home() {
           <div aria-hidden className="blueprint pointer-events-none absolute inset-0" />
           <section className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-10 sm:px-10 sm:pb-28 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="rise">
-              <p className={eyebrow}>For contractors and subcontractors</p>
+              <p className={eyebrow}>For small businesses that run on texts</p>
               <h1 className="mt-6 font-display text-[44px] leading-[1.02] tracking-tight sm:text-7xl lg:text-[80px]">
                 Know who&apos;s waiting on you, <span className="italic text-accent">before they call twice.</span>
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-                Tapd In reads the texts and emails from the customers, crew and suppliers you choose, and puts one calm list in front of you: who&apos;s
+                Tapd In reads the texts and emails from the customers, staff and suppliers you choose, and puts one calm list in front of you: who&apos;s
                 waiting, who owes you, and what can&apos;t wait. No new phone number, and nothing to send.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -200,7 +200,7 @@ export default async function Home() {
                   Built to read less, <span className="italic">not more.</span>
                 </h2>
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-                  You&apos;re trusted with people&apos;s homes and phone numbers. So it only reads from the contacts you add, and it forgets the words
+                  You&apos;re trusted with your customers&apos; names and phone numbers. So it only reads from the contacts you add, and it forgets the words
                   once it has the point.
                 </p>
               </div>
@@ -283,7 +283,7 @@ export default async function Home() {
           </div>
           <div className="mx-auto max-w-6xl">
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-              If your day runs on texts from customers, crew and suppliers, and some of them slip through, this is for you.
+              If your day runs on texts from customers, staff and suppliers, and some of them slip through, this is for you.
             </p>
           </div>
         </section>
@@ -311,7 +311,7 @@ export default async function Home() {
           <Reveal>
             <div className="rounded-3xl bg-ink px-8 py-14 text-center text-paper sm:px-14 sm:py-20">
               <h2 className="mx-auto max-w-2xl font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">
-                Stop losing jobs to a text you missed.
+                Stop losing customers to a text you missed.
               </h2>
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-paper/75">
                 {app

@@ -59,13 +59,13 @@ type Row = { tag: string; tone: "alert" | "plain" | "done"; who: string; what: s
 
 // Made-up examples only.
 const ROWS: Row[] = [
-  { tag: "Urgent", tone: "alert", who: "Henderson job", what: "The inspector needs the signed permit by Friday or the schedule slips a week." },
-  { tag: "Waiting on you", tone: "plain", who: "Dana Ruiz", what: "Asked for the revised quote on the kitchen. Waiting 3 days." },
-  { tag: "Waiting on you", tone: "plain", who: "Sam Ortiz", what: "Asked if you can also add two outlets while you're there. Wants a price." },
+  { tag: "Urgent", tone: "alert", who: "Henderson account", what: "The signed permit is due Friday or the schedule slips a week." },
+  { tag: "Waiting on you", tone: "plain", who: "Dana Ruiz", what: "Asked for the revised quote. Waiting 3 days." },
+  { tag: "Waiting on you", tone: "plain", who: "Sam Ortiz", what: "Asked if you can also do the back patio while you're there. Wants a price." },
   { tag: "Owed to you", tone: "plain", who: "Ace Supply", what: "Promised the corrected invoice by Tuesday. Now 1 day late." },
   { tag: "Handled", tone: "done", who: "Patel residence", what: "Customer confirmed Thursday's install. You replied." },
-  { tag: "Urgent", tone: "alert", who: "Marcus (crew)", what: "Truck broke down on the way to the job. Needs a call back." },
-  { tag: "Owed to you", tone: "plain", who: "Jordan Lee (sub)", what: "Said he'd send the lien waiver Friday. Due today." },
+  { tag: "Urgent", tone: "alert", who: "Marcus (team)", what: "Van broke down on the way to the appointment. Needs a call back." },
+  { tag: "Owed to you", tone: "plain", who: "Jordan Lee", what: "Said he'd send the signed paperwork Friday. Due today." },
 ];
 
 const tagClass = {

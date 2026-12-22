@@ -8,8 +8,8 @@ import { MeetingBriefs } from "@/app/dashboard/meeting-briefs";
 import type { MeetingBrief } from "@/lib/inbox/briefs";
 
 export const metadata: Metadata = {
-  title: "A sample briefing for a contractor",
-  description: "What Tapd In shows a contractor each week, using made-up customers, crew and suppliers.",
+  title: "A sample briefing",
+  description: "What Tapd In shows a small business owner each week, using made-up customers, team and suppliers.",
   robots: { index: false },
 };
 
@@ -45,7 +45,7 @@ const items: Item[] = [
     iso: "2026-10-23T17:00:00Z",
     when: "Fri, Oct 23",
     source: "text",
-    topic: "Crew",
+    topic: "Team",
     urgent: true,
     waiting: true,
     summary: "The city inspection failed this morning. He wants approval to reschedule and asks who to call.",
@@ -97,7 +97,7 @@ const items: Item[] = [
   },
 ];
 
-const topics = ["Customers", "Crew", "Suppliers", "Money & paperwork"];
+const topics = ["Customers", "Team", "Suppliers", "Money & paperwork"];
 
 // What others promised. The page and the email both count from the same Monday.
 const owedItems: (DigestOwed & { who: string })[] = [
@@ -207,7 +207,7 @@ export default function DemoPage() {
 
       <main className="mx-auto max-w-3xl px-6 pb-24 pt-8 sm:pt-14">
         <p className="rounded-2xl bg-accent-soft px-5 py-3 text-sm text-accent">
-          This is what a contractor sees each week. Every name and message on this page is made up, to show what it looks like.
+          This is what a small business owner sees each week (a contractor, in this example). Every name and message on this page is made up, to show what it looks like.
         </p>
 
         <p className={`${eyebrow} mt-10`}>Last 7 days</p>
@@ -309,7 +309,7 @@ export default function DemoPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-paper/60">How it works</p>
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
             {[
-              ["Build your list", "Add the customers, crew and suppliers whose texts count. Everyone else's stay on your phone."],
+              ["Build your list", "Add the customers, team and suppliers whose texts count. Everyone else's stay on your phone."],
               ["Set up your iPhone", "Download our shortcut or follow the guide. About ten minutes, once, with no new number."],
               ["Read it over coffee", "One briefing, with anything urgent at the top. The whole week arrives by email on Monday."],
             ].map(([title, body]) => (

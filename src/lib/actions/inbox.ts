@@ -53,10 +53,10 @@ export async function addCategory(formData: FormData) {
 // A starting set of topics for someone who hasn't made any, so the first
 // briefing is sorted from the start. They can rename or remove them in Settings.
 const SUGGESTED_TOPICS = [
-  { name: "Customers", description: "Homeowners, builders and general contractors: quotes, schedules, change requests and job questions." },
-  { name: "Crew", description: "Employees, helpers and subcontractors on your jobs: who is where, and who can't make it." },
+  { name: "Customers", description: "Customers and clients: quotes, bookings, schedules, requests and questions." },
+  { name: "Team", description: "Employees, helpers and subcontractors: who is where, and who can't make it." },
   { name: "Suppliers", description: "Material orders, deliveries, pricing and supplier invoices." },
-  { name: "Money & paperwork", description: "Payments, invoices, permits, inspections, insurance and licensing." },
+  { name: "Money & paperwork", description: "Payments, invoices, permits, insurance and licensing." },
 ];
 
 export async function addSuggestedTopics() {
