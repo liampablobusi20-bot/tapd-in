@@ -2,7 +2,7 @@
 
 // A short animated walkthrough with an AI-generated voice. Each scene has its own audio clip; when one
 // ends the next begins, so picture and voice always stay in step. Everything shown is made up.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 
 type Scene = { audio: string; caption: string; view: ReactNode };
 
@@ -133,23 +133,25 @@ const SCENES: Scene[] = [
 
 export function DemoVideo() {
   const [scene, setScene] = useState(0);
-  const [state, setState] = useState<"idle" | "playing" | "paused" | "done">("idle");
+  const [state, setState] = useState<"idle" | "playing" | "paused" | "done" | "blocked">("idle");
   const audio = useRef<HTMLAudioElement>(null);
 
-  useEffect(() => {
+  // Starts a scene's narration. This is always called straight from a tap or from the previous clip ending,
+  // never from an effect, because Safari and iPhones only allow sound when play() comes straight from the tap.
+  const playScene = (i: number) => {
     const el = audio.current;
-    if (!el || state !== "playing") return;
-    el.src = SCENES[scene].audio;
-    el.play().catch(() => setState("paused"));
-  }, [scene, state]);
+    if (!el) return;
+    setScene(i);
+    el.src = SCENES[i].audio;
+    el.load();
+    const p = el.play();
+    setState("playing");
+    if (p) p.catch(() => setState("blocked"));
+  };
 
   const next = () => {
-    if (scene + 1 < SCENES.length) setScene(scene + 1);
+    if (scene + 1 < SCENES.length) playScene(scene + 1);
     else setState("done");
-  };
-  const start = () => {
-    setScene(0);
-    setState("playing");
   };
   const toggle = () => {
     const el = audio.current;
@@ -157,25 +159,33 @@ export function DemoVideo() {
     if (state === "playing") {
       el.pause();
       setState("paused");
-    } else if (state === "paused") {
-      el.play().then(() => setState("playing"));
+    } else if (state === "paused" || state === "blocked") {
+      const p = el.play();
+      setState("playing");
+      if (p) p.catch(() => setState("blocked"));
     }
   };
 
   return (
     <div>
-      <audio ref={audio} onEnded={next} preload="auto" />
+      <audio ref={audio} onEnded={next} onError={() => setState("blocked")} preload="auto" playsInline />
       <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-3xl border border-line bg-soft p-6 sm:p-10">
         <div key={`${scene}-${state === "idle"}`} className="flex w-full items-center justify-center">
           {state === "idle" ? SCENES[0].view : SCENES[scene].view}
         </div>
         {(state === "idle" || state === "done") && (
           <button
-            onClick={start}
+            onClick={() => playScene(0)}
             className="absolute inset-0 flex items-center justify-center bg-paper/60 backdrop-blur-[2px]"
             aria-label={state === "idle" ? "Play the video" : "Watch again"}
           >
             <span className="rounded-full bg-ink px-8 py-4 text-base font-medium text-paper">{state === "idle" ? "▶ Play (35 seconds, with sound)" : "↻ Watch again"}</span>
+          </button>
+        )}
+        {state === "blocked" && (
+          <button onClick={toggle} className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-paper/70 px-6 text-center backdrop-blur-[2px]">
+            <span className="rounded-full bg-ink px-8 py-4 text-base font-medium text-paper">▶ Tap to play the sound</span>
+            <span className="text-sm text-muted">Your browser paused the sound. Turn your volume up and tap again.</span>
           </button>
         )}
       </div>
