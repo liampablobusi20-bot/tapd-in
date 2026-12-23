@@ -49,6 +49,17 @@ export function SignupForm() {
       <button type="submit" disabled={pending} className={`${btnPrimary} mt-2 w-full py-3`}>
         {pending ? "Creating account…" : "Request access"}
       </button>
+      <p className="text-center text-xs leading-relaxed text-faint">
+        By creating an account you agree to our{" "}
+        <a href="/terms" className="underline underline-offset-2 hover:text-ink">
+          Terms
+        </a>{" "}
+        and{" "}
+        <a href="/privacy" className="underline underline-offset-2 hover:text-ink">
+          Privacy Policy
+        </a>
+        .
+      </p>
       <p className="text-center text-sm text-muted">
         Already have an account?{" "}
         <Link href="/login" className="font-medium text-ink underline underline-offset-4">

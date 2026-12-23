@@ -1,0 +1,5 @@
+Contact: mailto:liamotapdin@gmail.com
+Expires: 2027-12-22T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://tapdin.tech/.well-known/security.txt
+Policy: https://tapdin.tech/security

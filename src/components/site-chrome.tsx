@@ -73,6 +73,9 @@ export function SiteFooter() {
           <a href="/settings" className="transition-colors hover:text-ink">
             Settings
           </a>
+          <a href="/security" className="transition-colors hover:text-ink">
+            Security
+          </a>
           <a href="/privacy" className="transition-colors hover:text-ink">
             Privacy Policy
           </a>
