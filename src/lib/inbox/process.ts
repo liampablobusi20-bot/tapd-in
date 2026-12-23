@@ -173,6 +173,15 @@ export async function processPending(limit = BATCH) {
           processed_at: new Date().toISOString(),
         })
         .eq("id", row.id);
+      // A suggested calendar event is saved on its own, so sorting never depends on it: if the event columns
+      // are missing or this write fails, the message is still summarized.
+      if (triage.event) {
+        const { error: eventError } = await supabase
+          .from("inbox_messages")
+          .update({ event_title: triage.event.title, event_start: triage.event.start, event_end: triage.event.end, event_status: "suggested" })
+          .eq("id", row.id);
+        if (eventError) console.error("Suggested event not saved:", eventError.message);
+      }
       tally.processed++;
     } else if (row.attempts + 1 >= MAX_ATTEMPTS) {
       await supabase

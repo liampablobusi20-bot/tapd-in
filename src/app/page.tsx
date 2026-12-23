@@ -60,7 +60,7 @@ const steps = [
 
 const principles = [
   { title: "Only the people you pick", body: "Texts come through only from the contacts you add. Anyone else's text is discarded the moment it arrives." },
-  { title: "Summaries, not archives", body: "Once a message is summarized, its words are deleted. We keep the summary and who it was from." },
+  { title: "Summaries, not archives", body: "Once a message is summarized, its words are deleted. We keep the summary, who it was from, and the time of any meeting it mentioned." },
   { title: "Read-only email", body: "Connecting Outlook lets Tapd In read your inbox. It can never send, delete or change anything." },
   { title: "Written by an AI, said plainly", body: "Summaries come from Claude, an AI model from Anthropic. You reply from your own phone and inbox, as you always have." },
 ];

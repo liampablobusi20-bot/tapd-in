@@ -8,6 +8,7 @@ import { personKey } from "@/lib/inbox/people";
 import { ConversationButton, NameNumber } from "./texts-forms";
 import { DoneButton, GotItButton, RemoveButton, TestDigestButton } from "./inbox-forms";
 import { MeetingBriefs } from "./meeting-briefs";
+import { SuggestedEvents, type EventMessage } from "./suggested-events";
 import { getConfig } from "@/lib/inbox/config-store";
 import { SetupChecklist } from "./setup-checklist";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -165,6 +166,7 @@ export default async function BriefingPage() {
     { data: promised },
     { data: connections },
     { count: contactCount },
+    { data: eventRows },
   ] = await Promise.all([
     supabase.from("users").select("display_name").eq("id", user.id).single(),
     supabase.from("inbox_categories").select("id, name").order("sort_order", { ascending: true }),
@@ -199,6 +201,15 @@ export default async function BriefingPage() {
     // The sign-in tokens live in this table, so it is read here on the server, for this owner only.
     createAdminClient().from("inbox_connections").select("status").eq("owner_id", user.id),
     supabase.from("inbox_text_contacts").select("id", { count: "exact", head: true }),
+    // Meetings people mentioned, from today on. If the event columns aren't there yet this returns nothing.
+    supabase
+      .from("inbox_messages")
+      .select("id, source, sender_name, sender_address, summary, event_title, event_start, event_end, event_status")
+      .eq("status", "processed")
+      .in("event_status", ["suggested", "added"])
+      .gte("event_start", phoenixToday())
+      .order("event_start", { ascending: true })
+      .limit(20),
   ]);
   const needsReconnect = (connections ?? []).some((c) => c.status === "needs_reconnect");
   const hasConnection = (connections ?? []).some((c) => c.status === "active");
@@ -222,6 +233,7 @@ export default async function BriefingPage() {
     .filter((m) => worthSurfacing(owedState(m.promise_due, today)))
     .sort((a, b) => (a.promise_due ?? "").localeCompare(b.promise_due ?? ""));
 
+  const suggestedEvents = (eventRows ?? []) as EventMessage[];
   const messages = (rows ?? []) as Message[];
   // Low-importance email stays out of the way. Texts are always shown, because they
   // only come from people the owner chose.
@@ -292,6 +304,7 @@ export default async function BriefingPage() {
         <SetupChecklist connected={hasConnection} topics={(categories ?? []).length > 0} texts={(contactCount ?? 0) > 0} />
       ) : (
         <div className="mt-12 flex flex-col gap-12">
+          <SuggestedEvents events={suggestedEvents} />
           <MeetingBriefs briefs={meetings} now={nowMs()} />
           {waiting.length > 0 && (
             <section>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import { addCategory, addSuggestedTopics, deleteCategory, deleteInboxMessage, markDelivered, resolveWaiting, sendTestDigest, updateName } from "@/lib/actions/inbox";
+import { addCategory, addSuggestedTopics, deleteCategory, deleteInboxMessage, markDelivered, resolveWaiting, sendTestDigest, updateName, dismissEvent } from "@/lib/actions/inbox";
 import { PendingButton, Spinner } from "@/components/pending-button";
 import { btnPrimary, btnSecondary, field } from "@/components/ui";
 
@@ -173,6 +173,21 @@ export function SuggestedTopicsButton() {
     >
       {pending && <Spinner className="h-3 w-3" />}
       Add suggested topics
+    </button>
+  );
+}
+
+export function DismissEventButton({ id }: { id: string }) {
+  const [pending, start] = useTransition();
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      onClick={() => start(async () => dismissEvent(id))}
+      className="inline-flex items-center gap-1.5 transition-colors hover:text-ink disabled:opacity-50"
+    >
+      {pending && <Spinner className="h-3 w-3" />}
+      Not an event
     </button>
   );
 }
