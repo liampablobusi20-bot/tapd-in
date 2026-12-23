@@ -214,7 +214,7 @@ export default async function SettingsPage({
         <h2 className="text-lg font-semibold tracking-tight">Text messages</h2>
         <p className="mt-1.5 max-w-lg text-muted">
           {config.textsMode === "easy"
-            ? "Choose the people whose texts count as business. Your iPhone sends every text, and Tapd In keeps only the ones from the people on this list. Everything else is discarded the moment it arrives."
+            ? "Choose the people whose texts count as business. Your iPhone sends the text notifications it gets, and Tapd In keeps only the ones from the people on this list. Everything else is discarded the moment it arrives. Type each person's name exactly as it appears in your iPhone Contacts, and add their number."
             : "Choose the people whose texts count as business on your iPhone. Only their texts are ever sent. Everyone else's stay on your phone. Add their names here so they show up by name."}
         </p>
 

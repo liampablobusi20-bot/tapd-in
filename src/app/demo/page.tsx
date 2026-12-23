@@ -309,7 +309,7 @@ export default function DemoPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-paper/60">How it works</p>
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
             {[
-              ["Build your list", "Add the customers, team and suppliers whose texts count. Everyone else's stay on your phone."],
+              ["Build your list", "Add the customers, team and suppliers whose texts count. Everyone else's are thrown away the moment they arrive."],
               ["Set up your iPhone", "Download our shortcut or follow the guide. About ten minutes, once, with no new number."],
               ["Read it over coffee", "One briefing, with anything urgent at the top. The whole week arrives by email on Monday."],
             ].map(([title, body]) => (

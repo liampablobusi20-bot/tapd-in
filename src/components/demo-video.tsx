@@ -55,7 +55,7 @@ const SCENES: Scene[] = [
   },
   {
     title: "You choose who counts",
-    text: "Pick your customers, crew and suppliers. Anyone else's texts are never kept.",
+    text: "Pick your customers, crew and suppliers. Anyone else's texts are thrown away, never saved.",
     view: (
       <div className="w-full max-w-md rounded-3xl border border-line bg-card p-6 shadow-sm">
         <p className="font-display text-2xl">Whose texts count</p>

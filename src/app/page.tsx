@@ -32,7 +32,7 @@ const features = [
   },
   {
     title: "Only who you choose",
-    body: "You build a contacts list of the people whose texts count as business. Everyone else's texts, family and friends included, never leave your phone.",
+    body: "You build a contacts list of the people whose texts count as business. A text from anyone else, family and friends included, is thrown away the moment it arrives: unsaved and unread by the AI.",
     good: "Keeping personal texts personal",
   },
 ];
@@ -75,7 +75,7 @@ const faqs = [
   },
   {
     q: "Can it see all my texts?",
-    a: "No. Only texts from the people on your list are kept. A text from anyone else is thrown away on arrival, so your family and friends' messages stay on your phone.",
+    a: "No. Only texts from the people on your list are kept. Your phone sends us its text notifications, and one from anyone else is thrown away the moment it arrives: not saved, not read by the AI. If you'd rather your phone did the filtering, we can set that up with you.",
   },
   {
     q: "What if the AI gets something wrong?",

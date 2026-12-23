@@ -179,11 +179,11 @@ export default function GuidePage() {
 
         <Part id="texts" label="Part 3" title="Add your texts">
           <p className={p}>
-            You choose the customers, team and suppliers whose texts count as business. Texts from everyone else stay on your phone and never reach Tapd In. Do
-            this part on your iPhone.
+            You choose the customers, team and suppliers whose texts count as business. Your iPhone sends Tapd In its text notifications, and Tapd In immediately discards any that aren&apos;t from someone on your list: not saved, not
+            summarized, not sent to the AI. Do this part on your iPhone.
           </p>
           <Callout>
-            Allow about ten minutes. Anyone you add later takes about a minute: add them as a sender (step 4 below), and give them a name in Tapd In.
+            Allow about ten minutes. Anyone you add later takes about a minute: just add them in Tapd In.
           </Callout>
 
           <h3 className="mt-10 text-lg font-semibold tracking-tight">A. Add your people in Tapd In</h3>
@@ -214,6 +214,11 @@ export default function GuidePage() {
               Download the shortcut
             </a>
           </div>
+
+          <Callout>
+            <strong className="font-semibold text-ink">On iOS 27 the Shortcuts screens changed.</strong> The steps below are for older iPhones. For the current steps, open the one-page
+            cheat sheet at <a href="/guide/iphone" className="underline underline-offset-4">tapdin.tech/guide/iphone</a>.
+          </Callout>
 
           <h3 className="mt-12 text-lg font-semibold tracking-tight">C. Build the automation on your iPhone</h3>
           <p className={`${p} mt-2`}>Open the Shortcuts app (blue and pink icon) and follow these steps in order.</p>

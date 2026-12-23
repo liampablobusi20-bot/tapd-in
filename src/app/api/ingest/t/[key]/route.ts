@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { ingestMessage, processPending } from "@/lib/inbox/process";
 import { ownerFromKey } from "@/lib/inbox/text-auth";
 import { getConfig } from "@/lib/inbox/config-store";
-import { intakeDecision, senderHandle } from "@/lib/inbox/text-intake";
+import { intakeDecision, matchListedPerson, senderHandle } from "@/lib/inbox/text-intake";
 import { recordSuggestion } from "@/lib/inbox/text-suggestions";
 
 export const maxDuration = 60;
@@ -51,22 +51,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ key
   if (from.toLowerCase() === text.toLowerCase()) from = "";
 
   const supabase = createAdminClient();
-  const handle = senderHandle(number, from);
   // Who is on the list? Checked first, so a text from anyone else can be dropped before it costs anything.
-  let senderName = from || null;
-  let onList = false;
-  if (handle) {
-    const { data: person } = await supabase
-      .from("inbox_text_contacts")
-      .select("name")
-      .eq("owner_id", auth.ownerId)
-      .eq("handle", handle)
-      .maybeSingle();
-    if (person?.name) {
-      senderName = person.name;
-      onList = true;
-    }
-  }
+  // A person matches by phone number or email, or, for a text that arrives as a name only (a notification
+  // shows the contact's name, not their number), by their saved name.
+  const { data: people } = await supabase.from("inbox_text_contacts").select("name, handle").eq("owner_id", auth.ownerId).limit(500);
+  const person = matchListedPerson(people ?? [], number, from);
+  const handle = person?.handle ?? senderHandle(number, from);
+  const senderName = person?.name ?? (from || null);
+  const onList = Boolean(person);
   const phoneAskedForCheck = new URL(request.url).searchParams.get("v") === "2";
   if (intakeDecision({ mode: config.textsMode, phoneAskedForCheck, onList }) === "drop") {
     // Nothing about this text is kept. The one exception is the owner's own opt-in: if they asked to be

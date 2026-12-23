@@ -193,8 +193,11 @@ export type ModeResult = { ok: true } | { ok: false; error: string };
 // the people on the list, so it needs the owner's explicit agreement, which is recorded.
 export async function setTextsMode(mode: "private" | "easy", agreed: boolean): Promise<ModeResult> {
   const { user } = await requireInboxOwner();
-  if (mode === "easy" && !agreed) return { ok: false, error: "Please tick the box to confirm you understand." };
-  const result = await applyConfigPatch(user.id, { textsMode: mode }, "customer", mode === "easy" ? "Agreed to easy mode" : "Back to private mode", { log: false });
+  // Filtering on the phone is set up together with us: switching back alone would leave a phone that sends
+  // every text to an account that trusts it, so it is not a button.
+  if (mode !== "easy") return { ok: false, error: "To filter on your phone instead, contact us and we will set it up with you." };
+  if (!agreed) return { ok: false, error: "Please tick the box to confirm you understand." };
+  const result = await applyConfigPatch(user.id, { textsMode: mode }, "customer", "Agreed that Tapd In checks texts against the list", { log: false });
   if (!result.ok) return { ok: false, error: "Couldn't save that. Please try again." };
   if (result.changes.length > 0) await logActivity(user.id, mode === "easy" ? "texts_easy_on" : "texts_easy_off");
   revalidatePath("/dashboard/settings");

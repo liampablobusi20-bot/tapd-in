@@ -9,16 +9,18 @@ export const metadata: Metadata = {
 };
 
 const steps: [string, string][] = [
-  ["Open Tapd In on the iPhone", "In Safari, signed in. Go to Settings → Set up texts on your iPhone."],
+  ["Open Tapd In on the iPhone", "In Safari, signed in. Go to Settings → Set up texts on your iPhone. Choose the standard way if it asks."],
+  ["Add your people in Tapd In first", "Settings → People whose texts count. Add each person's number and their name exactly as it appears in Contacts."],
   ["Make and copy your private address", "Tap the button, then Copy address. Keep it private."],
-  ["Shortcuts app → Automation → + → Message", "Blue and pink icon. Automation tab at the bottom."],
-  ["Sender → Choose", "Tick every business contact (customers, team, suppliers). Tap Done. Only people saved in Contacts can be picked."],
-  ["Run Immediately", "Not Run After Confirmation. Turn Notify When Run off. Tap Next."],
-  ["Create New Shortcut → Get Contents of URL", "Search for it and tap it."],
-  ["Tap the blue URL → paste your address", "Then tap the small arrow to show more options."],
+  ["Shortcuts app → + (new shortcut)", "Blue and pink icon. If it offers to build one for you, describe it with the placeholder example.com, and paste your real address yourself."],
+  ["Add the trigger: When I receive a notification → Messages", "Action library → Automation category. It sits at the top of the shortcut."],
+  ["Add one filter that matches every text", "Title does not contain: zzzqq. Shortcuts needs a filter to switch it on. Tapd In does the choosing."],
+  ["Add Get Contents of URL → paste your address", "Then tap the small arrow to show more options."],
   ["Method: POST. Request Body: Form.", ""],
-  ["Add new field → Text. Key: from", "In its Text box: tap Shortcut Input, tap the blue pill, choose Sender."],
-  ["Add new field → Text. Key: text", "In its Text box: tap Shortcut Input, tap the blue pill, choose Content. Tap Done."],
+  ["Add new field → Text. Key: from", "Value: the notification's Title (the sender's name)."],
+  ["Add new field → Text. Key: text", "Value: the notification's Message (the words). Use a different value from the first field."],
+  ["Run without asking, notifications off, toggle on", "Name it Tapd In texts and save it."],
+  ["Settings → Notifications → Messages → Show Previews: Always", "Otherwise a notification may arrive without the words."],
 ];
 
 export default function IphoneCheatSheetPage() {
@@ -42,8 +44,8 @@ export default function IphoneCheatSheetPage() {
           </div>
         </div>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted print:mt-2 print:text-sm">
-          About ten minutes, once. Only texts from the people you tick are ever sent. Everyone else&apos;s stay on your phone. Works the same with one
-          line or two (dual SIM), because it picks by who texted you, not which line they texted.
+          About ten minutes, once. Your iPhone sends Tapd In its text notifications, and Tapd In immediately discards any that aren&apos;t from someone on your
+          list: not saved, not summarized, not sent to the AI. Works the same with one line or two (dual SIM), because it goes by who texted you.
         </p>
 
         <ol className="mt-8 grid gap-3 print:mt-4 print:gap-1.5">
@@ -62,32 +64,29 @@ export default function IphoneCheatSheetPage() {
           <section className="rounded-2xl border border-line bg-card px-5 py-4 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
             <h2 className="text-sm font-semibold tracking-tight">Test it</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted print:text-xs">
-              Ask someone you ticked to text you. Within a minute &quot;Last text received&quot; changes in Tapd In, and the text shows in your
-              briefing. Tap <em>Name this number</em> to give them a name.
+              Ask someone on your list to text you. Within a minute &quot;Last text received&quot; changes in Tapd In, and the text shows in your briefing.
             </p>
           </section>
           <section className="rounded-2xl border border-line bg-card px-5 py-4 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
             <h2 className="text-sm font-semibold tracking-tight">Adding someone later</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted print:text-xs">
-              Save them in Contacts, then Shortcuts → Automation → tap yours → add them as a Sender. Easiest: add everyone you can think of now.
+              Add them in Tapd In (number, and name exactly as in Contacts). Nothing on the phone changes.
             </p>
           </section>
           <section className="rounded-2xl border border-line bg-card px-5 py-4 sm:col-span-2 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
-            <h2 className="text-sm font-semibold tracking-tight">Easy mode (optional)</h2>
+            <h2 className="text-sm font-semibold tracking-tight">What to tell a client</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted print:text-xs">
-              Prefer not to edit the automation when you add someone? In Tapd In choose <em>Settings → How texts are sent → Easy mode</em>, and in step 4 set
-              Sender to <em>Any Sender</em> and type a single space in Message Contains (Shortcuts won&apos;t accept it empty). Your phone then sends every text with a space in it,
-              and to catch one-word replies you can add a second automation using the letter e, and Tapd In immediately discards any that aren&apos;t from the people on your list. Add someone in
-              Settings and it works straight away. The catch: your iPhone may show a small Shortcuts banner for every text, including personal ones, and it
-              can&apos;t always be hidden. If that gets annoying, switch back to private mode.
+              Their phone sends every text notification, personal ones included. Tapd In checks each against their list and throws away the rest the moment it
+              arrives: not saved, not read by the AI. For people on the list, the text is held only until it is summarized, then deleted, and a short summary is kept.
+              Prefer the phone to do the filtering? We can set that up together, with more steps.
             </p>
           </section>
           <section className="rounded-2xl border border-line bg-card px-5 py-4 sm:col-span-2 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
             <h2 className="text-sm font-semibold tracking-tight">If texts stop showing up</h2>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted print:text-xs">
-              <li>Shortcuts → Automation → your automation: it must say <strong className="font-medium text-ink">Run Immediately</strong>. An iPhone update can switch it back.</li>
-              <li>Low Power Mode and Focus can delay or hide automations. Turn them off to test.</li>
-              <li>Make sure the person is ticked as a Sender. A small Shortcuts banner on each text is normal and harmless.</li>
+              <li>Open the shortcut: the main toggle must be on and it must run without asking. An iPhone update can change that.</li>
+              <li>Low Power Mode and Focus can delay or hide notifications, which stops the trigger. Turn them off to test.</li>
+              <li>The person must be on the list in Tapd In, with their name spelled exactly as in Contacts. A small Shortcuts banner is normal and harmless.</li>
             </ul>
           </section>
         </div>
