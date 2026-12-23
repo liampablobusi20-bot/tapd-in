@@ -49,7 +49,7 @@ export default function IphoneCheatSheetPage() {
         <ol className="mt-8 grid gap-3 print:mt-4 print:gap-1.5">
           {steps.map(([title, body], i) => (
             <li key={title} className="flex gap-4 rounded-2xl border border-line bg-card px-5 py-3.5 print:break-inside-avoid print:rounded-lg print:px-3 print:py-1.5">
-              <span className="w-7 flex-none font-display text-2xl italic text-accent/50 print:text-lg">{i + 1}</span>
+              <span className="w-7 flex-none font-display text-2xl text-ink/30 print:text-lg">{i + 1}</span>
               <div className="min-w-0">
                 <p className="text-[15px] font-semibold tracking-tight print:text-sm">{title}</p>
                 {body && <p className="mt-0.5 text-sm leading-relaxed text-muted print:text-xs">{body}</p>}

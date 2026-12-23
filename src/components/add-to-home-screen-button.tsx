@@ -78,7 +78,7 @@ export function AddToHomeScreenButton() {
         Add to Home Screen
       </button>
       {showHelp && !installEvent && (
-        <div role="status" className="absolute left-0 top-full z-50 mt-3 w-64 rounded-2xl bg-ink px-4 py-3 text-sm leading-relaxed text-white shadow-lg">
+        <div role="status" className="absolute left-0 top-full z-50 mt-3 w-64 rounded-2xl bg-ink px-4 py-3 text-sm leading-relaxed text-paper shadow-lg">
           <div className="absolute -top-1.5 left-6 h-3 w-3 rotate-45 bg-ink" />
           <p className="relative">{HELP[platform]}</p>
         </div>

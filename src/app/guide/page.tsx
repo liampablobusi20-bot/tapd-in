@@ -30,7 +30,7 @@ function Step({ n, title, children, shot }: { n: string; title: string; children
   const image = shot ? IPHONE_SHOTS[shot] : undefined;
   return (
     <li className="flex gap-5 rounded-3xl border border-line bg-card p-6 sm:p-7">
-      <span className="w-12 flex-none font-display text-4xl italic text-accent/40">{n}</span>
+      <span className="w-12 flex-none font-display text-4xl text-ink/25">{n}</span>
       <div className="min-w-0">
         <p className="font-semibold tracking-tight">{title}</p>
         <div className="mt-1.5 text-[15px] leading-relaxed text-muted">{children}</div>

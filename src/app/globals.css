@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
-/* White paper, near-black ink, greys for quiet text, and one hi-vis orange accent (the colour of a safety vest).
-   Red is only for "urgent". */
+/* Black and white: black paper, white ink, greys for quiet text. Red is only for "urgent". */
 :root {
-  --paper: #ffffff;
-  --card: #ffffff;
-  --soft: #f5f5f4;
-  --ink: #0a0a0a;
-  --muted: #5f5f5c;
-  --faint: #9b9b97;
-  --line: #e6e6e3;
-  --accent: #c2410c;
-  --accent-soft: #fdeee3;
-  --alert: #b23a2a;
-  --alert-soft: #f9e9e5;
+  color-scheme: dark;
+  --paper: #000000;
+  --card: #0d0d0d;
+  --soft: #141414;
+  --ink: #ffffff;
+  --muted: #a3a3a0;
+  --faint: #6f6f6c;
+  --line: #262626;
+  --accent: #ffffff;
+  --accent-soft: #1f1f1f;
+  --alert: #ff8a78;
+  --alert-soft: #2b1512;
 }
 
 @theme inline {
@@ -28,8 +28,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-alert: var(--alert);
   --color-alert-soft: var(--alert-soft);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
@@ -41,18 +41,67 @@ body {
 
 ::selection {
   background: var(--ink);
-  color: #fff;
+  color: #000;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* Headlines: a bold geometric sans, set a little tight. */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* Emphasis in a headline: a black underline that fades in once the page loads. */
+@keyframes underline-in {
+  from {
+    text-decoration-color: transparent;
+  }
+  to {
+    text-decoration-color: var(--ink);
+  }
+}
+.hl {
+  text-decoration: underline;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
+  text-decoration-skip-ink: auto;
+  animation: underline-in 0.9s 0.5s ease both;
+}
+
+@keyframes fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* The word that rotates in the small label above the headline. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.word-in {
+  display: inline-block;
+  animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 /* A faint blueprint grid behind the top of the homepage. */
 .blueprint {
   background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
@@ -132,6 +181,12 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hl {
+    animation: none;
+  }
+  .word-in {
+    animation: none;
   }
   .reveal,
   .rise,

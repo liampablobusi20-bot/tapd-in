@@ -121,7 +121,7 @@ export default async function PhoneGuidePage() {
       <ol className="mt-10 flex flex-col gap-4">
         {guide.map((step, i) => (
           <li key={step.title} className="flex gap-5 rounded-3xl border border-line bg-card p-6">
-            <span className="font-display text-4xl italic text-accent/40">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-display text-4xl text-ink/25">{String(i + 1).padStart(2, "0")}</span>
             <div>
               <p className="font-semibold tracking-tight">{step.title}</p>
               <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{step.body}</p>

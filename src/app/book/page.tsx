@@ -23,7 +23,7 @@ export default async function BookPage() {
       <main className="mx-auto max-w-5xl px-6 pb-24 pt-10 sm:px-10 sm:pt-16">
         <p className={eyebrow}>Free call</p>
         <h1 className="mt-4 max-w-2xl font-display text-5xl leading-[1.02] tracking-tight text-ink sm:text-6xl">
-          Book a free <span className="italic">20-minute</span> call.
+          Book a free <span className="hl">20-minute</span> call.
         </h1>
         <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted">
           Tell us what slows your business down. No pitch, no jargon and no obligation. Pick a time below and you&apos;ll get a confirmation straight away.

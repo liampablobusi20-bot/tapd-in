@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { btnPrimary, btnSecondary, eyebrow } from "@/components/ui";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { appEnabled, SITE } from "@/lib/site";
-import { LiveBriefing, Marquee, Reveal } from "@/components/motion";
+import { HeroGlow, LiveBriefing, Marquee, Reveal, RotatingWord } from "@/components/motion";
 import { TEAM, TEAM_READY } from "@/lib/team";
 import { createClient } from "@/lib/supabase/server";
 
@@ -108,13 +108,14 @@ export default async function Home() {
       <SiteHeader />
 
       <main>
-        <div className="relative">
-          <div aria-hidden className="blueprint pointer-events-none absolute inset-0" />
+        <HeroGlow>
           <section className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-10 sm:px-10 sm:pb-28 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="rise">
-              <p className={eyebrow}>For small businesses that run on texts</p>
+              <p className={eyebrow}>
+                For <RotatingWord words={["small businesses", "contractors", "landscapers", "cleaning crews", "property managers", "repair shops", "salons"]} /> that run on texts
+              </p>
               <h1 className="mt-6 font-display text-[44px] leading-[1.02] tracking-tight sm:text-7xl lg:text-[80px]">
-                Know who&apos;s waiting on you, <span className="italic text-accent">before they call twice.</span>
+                Know who&apos;s waiting on you, <span className="hl">before they call twice.</span>
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
                 Tapd In reads the texts and emails from the customers, staff and suppliers you choose, and puts one calm list in front of you: who&apos;s
@@ -133,13 +134,13 @@ export default async function Home() {
 
             <LiveBriefing />
           </section>
-        </div>
+        </HeroGlow>
 
         <section id="what" className="border-y border-line bg-soft px-6 py-20 sm:px-10 sm:py-28">
           <div className="mx-auto max-w-6xl">
             <p className={eyebrow}>What it does</p>
             <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-              The texts you&apos;d forget by Friday, <span className="italic">in one list.</span>
+              The texts you&apos;d forget by Friday, <span className="hl">in one list.</span>
             </h2>
             <div className="mt-12 grid gap-5 sm:grid-cols-2">
               {features.map((o, i) => (
@@ -162,7 +163,7 @@ export default async function Home() {
           <div className="mt-10 grid gap-12 sm:grid-cols-3 lg:gap-14">
             {steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 120}>
-                <p className="font-display text-5xl italic text-accent/40">{s.n}</p>
+                <p className="font-display text-5xl text-ink/25">{s.n}</p>
                 <div className="mt-4 h-px w-full bg-line" />
                 <h3 className="mt-5 text-lg font-semibold tracking-tight">{s.title}</h3>
                 <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
@@ -197,7 +198,7 @@ export default async function Home() {
               <div>
                 <p className={eyebrow}>Your customers&apos; texts, handled carefully</p>
                 <h2 className="mt-5 font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-                  Built to read less, <span className="italic">not more.</span>
+                  Built to read less, <span className="hl">not more.</span>
                 </h2>
                 <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
                   You&apos;re trusted with your customers&apos; names and phone numbers. So it only reads from the contacts you add, and it forgets the words
@@ -224,7 +225,7 @@ export default async function Home() {
             <Reveal>
               <p className={eyebrow}>Meet the team</p>
               <h2 className="mt-5 max-w-2xl font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">
-                The people you&apos;ll <span className="italic">actually talk to.</span>
+                The people you&apos;ll <span className="hl">actually talk to.</span>
               </h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
                 We&apos;re a small team of students. If something breaks on your phone, you can reach us, and we&apos;ll sort it out fast.
