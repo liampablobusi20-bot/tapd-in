@@ -24,10 +24,14 @@ export const appEnabled = () => process.env.TAPDIN_APP === "on";
 const APP_PAGES = ["/dashboard", "/login", "/signup", "/forgot-password", "/reset-password", "/auth", "/admin", "/guide", "/security"];
 // Everything the app serves to browsers, phones and other services, except the scheduled jobs, which
 // check the switch themselves so they can answer quietly.
-const APP_FILES = ["/TapdIn.shortcut", "/tapdin-texts.py"];
+const APP_FILES = ["/tapdin-texts.py"];
 
 const under = (pathname: string, prefixes: string[]) => prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
 export const isAppPage = (pathname: string) => under(pathname, APP_PAGES);
 export const isAppEndpoint = (pathname: string) =>
   (pathname.startsWith("/api/") && !pathname.startsWith("/api/cron")) || APP_FILES.includes(pathname);
+
+// The ready-made iPhone shortcut, shared as an iCloud link from the Shortcuts app (Share, then Copy iCloud Link).
+// Leave it empty and no download button is shown anywhere. Only put a link here after it has been tried on a phone.
+export const SHORTCUT_URL = "";

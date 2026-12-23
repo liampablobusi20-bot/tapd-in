@@ -12,15 +12,15 @@ const steps: [string, string][] = [
   ["Open Tapd In on the iPhone", "In Safari, signed in. Go to Settings → Set up texts on your iPhone. Choose the standard way if it asks."],
   ["Add your people in Tapd In first", "Settings → People whose texts count. Add each person's number and their name exactly as it appears in Contacts."],
   ["Make and copy your private address", "Tap the button, then Copy address. Keep it private."],
-  ["Shortcuts app → + (new shortcut)", "Blue and pink icon. If it offers to build one for you, describe it with the placeholder example.com, and paste your real address yourself."],
-  ["Add the trigger: When I receive a notification → Messages", "Action library → Automation category. It sits at the top of the shortcut."],
-  ["Add one filter that matches every text", "Title does not contain: zzzqq. Shortcuts needs a filter to switch it on. Tapd In does the choosing."],
+  ["Shortcuts app → + (new shortcut)", "Blue and pink icon. If it offers to build one for you, skip that and add the steps yourself."],
+  ["Add the trigger: When I receive a message", "In the Automation group. Ignore any \"Receive … from Nowhere\" box at the top."],
+  ["Filter: Message contains → type one space", "Tap the grey Text box and type a single space. Shortcuts won't switch it on while it's empty."],
+  ["Automation on, Confirm Before Run off", "So it runs by itself with no tap."],
   ["Add Get Contents of URL → paste your address", "Then tap the small arrow to show more options."],
   ["Method: POST. Request Body: Form.", ""],
-  ["Add new field → Text. Key: from", "Value: the notification's Title (the sender's name)."],
-  ["Add new field → Text. Key: text", "Value: the notification's Message (the words). Use a different value from the first field."],
-  ["Run without asking, notifications off, toggle on", "Name it Tapd In texts and save it."],
-  ["Settings → Notifications → Messages → Show Previews: Always", "Otherwise a notification may arrive without the words."],
+  ["Add new field → Text. Key: from", "Value: Sender (blue pill)."],
+  ["Add new field → Text. Key: text", "Value: Content (blue pill). Different from the first field."],
+  ["Name it Tapd In texts → Done → tap play once", "It should say \"No text was sent\". That means it's connected."],
 ];
 
 export default function IphoneCheatSheetPage() {
@@ -44,7 +44,7 @@ export default function IphoneCheatSheetPage() {
           </div>
         </div>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted print:mt-2 print:text-sm">
-          About ten minutes, once. Your iPhone sends Tapd In its text notifications, and Tapd In immediately discards any that aren&apos;t from someone on your
+          About ten minutes, once. Your iPhone sends Tapd In its texts, and Tapd In immediately discards any that aren&apos;t from someone on your
           list: not saved, not summarized, not sent to the AI. Works the same with one line or two (dual SIM), because it goes by who texted you.
         </p>
 
@@ -64,7 +64,7 @@ export default function IphoneCheatSheetPage() {
           <section className="rounded-2xl border border-line bg-card px-5 py-4 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
             <h2 className="text-sm font-semibold tracking-tight">Test it</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted print:text-xs">
-              Ask someone on your list to text you. Within a minute &quot;Last text received&quot; changes in Tapd In, and the text shows in your briefing.
+              Ask someone on your list to text you. Within a minute or two &quot;Last text received&quot; changes in Tapd In, and the text shows in your briefing.
             </p>
           </section>
           <section className="rounded-2xl border border-line bg-card px-5 py-4 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
@@ -76,7 +76,7 @@ export default function IphoneCheatSheetPage() {
           <section className="rounded-2xl border border-line bg-card px-5 py-4 sm:col-span-2 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
             <h2 className="text-sm font-semibold tracking-tight">What to tell a client</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted print:text-xs">
-              Their phone sends every text notification, personal ones included. Tapd In checks each against their list and throws away the rest the moment it
+              Their phone sends every text, personal ones included. Tapd In checks each against their list and throws away the rest the moment it
               arrives: not saved, not read by the AI. For people on the list, the text is held only until it is summarized, then deleted, and a short summary is kept.
               Prefer the phone to do the filtering? We can set that up together, with more steps.
             </p>
@@ -84,8 +84,9 @@ export default function IphoneCheatSheetPage() {
           <section className="rounded-2xl border border-line bg-card px-5 py-4 sm:col-span-2 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
             <h2 className="text-sm font-semibold tracking-tight">If texts stop showing up</h2>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted print:text-xs">
-              <li>Open the shortcut: the main toggle must be on and it must run without asking. An iPhone update can change that.</li>
-              <li>Low Power Mode and Focus can delay or hide notifications, which stops the trigger. Turn them off to test.</li>
+              <li>Open the shortcut: Automation must be on and Confirm Before Run off. An iPhone update can change that.</li>
+              <li>The filter box must hold a space. A one-word text like &quot;Yes&quot; is skipped: a second shortcut with the letter e in the filter catches those.</li>
+              <li>Low Power Mode and Focus can delay or stop automations. Turn them off to test.</li>
               <li>The person must be on the list in Tapd In, with their name spelled exactly as in Contacts. A small Shortcuts banner is normal and harmless.</li>
             </ul>
           </section>

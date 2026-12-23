@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHORTCUT_URL } from "@/lib/site";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { btnPrimary, btnSecondary, eyebrow } from "@/components/ui";
@@ -75,7 +76,7 @@ const faqs = [
   },
   {
     q: "Can it see all my texts?",
-    a: "No. Only texts from the people on your list are kept. Your phone sends us its text notifications, and one from anyone else is thrown away the moment it arrives: not saved, not read by the AI. If you'd rather your phone did the filtering, we can set that up with you.",
+    a: "No. Only texts from the people on your list are kept. Your phone sends us its texts, and one from anyone else is thrown away the moment it arrives: not saved, not read by the AI. If you'd rather your phone did the filtering, we can set that up with you.",
   },
   {
     q: "What if the AI gets something wrong?",
@@ -180,7 +181,12 @@ export default async function Home() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <Link href="/guide#texts" className={btnPrimary}>
+                  {SHORTCUT_URL && (
+                    <a href={SHORTCUT_URL} className={btnPrimary}>
+                      Add the shortcut
+                    </a>
+                  )}
+                  <Link href="/guide#texts" className={SHORTCUT_URL ? btnSecondary : btnPrimary}>
                     Step-by-step guide
                   </Link>
                 </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShortcutDownload } from "@/components/shortcut-download";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { eyebrow } from "@/components/ui";
@@ -10,15 +11,16 @@ const steps = [
   { title: "Open this page on your iPhone", body: "Do the whole setup on the phone itself, in Safari, signed in to Tapd In." },
   { title: "Add your people first", body: "In Settings, under People whose texts count, add each person with their number and their name exactly as it appears in your iPhone Contacts, because that is how Tapd In recognizes their texts. You can add more people any time, and nothing on the phone has to change." },
   { title: "Make your private address", body: "Tap the button in the box below, then tap Copy address. This address is how your phone sends texts to Tapd In. Keep it to yourself." },
-  { title: "Start a new shortcut", body: "Open the Shortcuts app (the blue and pink icon) and tap + to make a new shortcut. On iOS 27 an automation is a trigger at the top of a shortcut. If your phone asks what you want it to do, you can describe it, but use the placeholder web address example.com and paste your real private address in yourself." },
-  { title: "Add the trigger", body: "Open the action library, find the Automation category, and choose When I receive a notification. Pick Messages as the app." },
-  { title: "Let it catch every text", body: "Shortcuts needs one filter before it will switch the trigger on. Use Title does not contain with a made-up word such as zzzqq, which matches every text. Tapd In does the choosing, so you never edit this again. If you don't see that option, use any filter that matches all texts." },
-  { title: "Add Get Contents of URL", body: "Add the action Get Contents of URL. Tap its URL, delete any placeholder and paste your private address. Then tap the small arrow to show more options." },
+  { title: "Start a new shortcut", body: "Open the Shortcuts app (the blue and pink icon) and tap + to make a new shortcut. If it offers to build one for you, skip that and add the steps below yourself." },
+  { title: "Add the trigger", body: "Search the actions for When I receive a message (it is in the Automation group) and tap it. It sits at the top. If you see a box at the very top that says Receive … from Nowhere, leave it alone." },
+  { title: "Fill in the filter", body: "Under it, the row says Message contains Text. Tap the grey Text box and type a single space, then tap Done. Shortcuts won't switch the automation on while this is empty. Almost every text has a space in it, so this catches nearly all of them." },
+  { title: "Make it run on its own", body: "Check that Automation is switched on and that Confirm Before Run is switched off. A small banner from Shortcuts may still appear when a text arrives. That's normal." },
+  { title: "Add Get Contents of URL", body: "Search the actions for Get Contents of URL and tap it. Tap its URL, paste your private address, then tap the small arrow to show more options." },
   { title: "Choose how to send", body: "Set Method to POST and Request Body to Form." },
-  { title: "Add who it's from", body: "Tap Add new field and choose Text. Key: from. For the value, tap the blue pill and choose the notification's Title, which is the sender's name." },
-  { title: "Add what they said", body: "Add another Text field. Key: text. For the value choose the notification's Message, which is the body of the text. Make sure the two fields use different values." },
-  { title: "Make it run on its own", body: "Choose the setting that runs without asking, turn notifications off, and switch the shortcut's main toggle on at the top. Name it Tapd In texts and save it." },
-  { title: "Let it read the message", body: "In Settings → Notifications → Messages, set Show Previews to Always. If previews are hidden, the notification may arrive without the words." },
+  { title: "Add who it's from", body: "Tap Add new field and choose Text. Key: from. For the value, tap the blue pill and choose Sender." },
+  { title: "Add what they said", body: "Add another Text field. Key: text. For the value choose Content. The two fields must be different: Sender for from, Content for text." },
+  { title: "Save it", body: "Name it Tapd In texts and tap Done. You should see one automation in your list." },
+  { title: "Check it's connected", body: "Tap the play button once. It should answer No text was sent. That is the good result: your phone reached Tapd In and only the message was missing. A different error usually means the pasted address is wrong." },
   { title: "Test it", body: "Ask someone on your list to text you. Within a minute, \"Last text received\" above should change and the text will appear in your briefing. A text from someone not on your list will not appear anywhere. That is the point." },
 ];
 
@@ -49,7 +51,7 @@ export default async function PhoneGuidePage() {
   const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
   const card = "mt-5 rounded-3xl border border-line bg-card p-7 sm:p-8";
 
-  // The steps below send every text notification to Tapd In, which keeps only the people on the list. An account must
+  // The steps below send every text to Tapd In, which keeps only the people on the list. An account must
   // have agreed to that first, so nobody follows them while still set up to trust whatever the phone sends.
   if (!easy) {
     return (
@@ -86,7 +88,7 @@ export default async function PhoneGuidePage() {
       <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">Set up texts on your iPhone</h1>
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
         About ten minutes, once. After that, texts from the people on your list show up in your briefing on their own. Your iPhone sends Tapd In the
-        text notifications it gets, and Tapd In immediately discards any that aren&apos;t from someone on your list: not saved, not summarized, not sent to
+        texts it gets, and Tapd In immediately discards any that aren&apos;t from someone on your list: not saved, not summarized, not sent to
         the AI. For people on your list, the text is held only until it&apos;s summarized, then deleted. We keep a short summary.
       </p>
       <p className="mt-4 max-w-xl rounded-2xl bg-alert-soft px-5 py-3 text-sm text-alert">
@@ -133,6 +135,8 @@ export default async function PhoneGuidePage() {
         ))}
       </ol>
 
+      <ShortcutDownload className="mt-12" />
+
       <section className="mt-12">
         <h2 className="text-lg font-semibold tracking-tight">When someone new texts you</h2>
         <p className="mt-3 text-muted">
@@ -153,9 +157,9 @@ export default async function PhoneGuidePage() {
         <h2 className="text-lg font-semibold tracking-tight">If texts stop showing up</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
           <li>Open Shortcuts and check your shortcut&apos;s main toggle is on and that it is set to run without asking. An iPhone update can change that.</li>
-          <li>Low Power Mode and Focus modes can delay or hide notifications, which stops the trigger. Try turning them off to test.</li>
+          <li>Low Power Mode and Focus modes can delay or stop automations. Try turning them off to test.</li>
           <li>The person must be on your list here, with their name spelled exactly as in your Contacts. A different spelling is not matched.</li>
-          <li>If texts arrive empty, set Settings → Notifications → Messages → Show Previews to Always.</li>
+          <li>If a one-word text such as &quot;Yes&quot; never shows up, that is expected: the filter is a single space. Make a second shortcut with the letter e in the filter to catch those.</li>
         </ul>
       </section>
     </div>

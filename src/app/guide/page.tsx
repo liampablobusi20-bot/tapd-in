@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ShortcutDownload } from "@/components/shortcut-download";
 import Link from "next/link";
 import { btnPrimary, btnSecondary, eyebrow, Wordmark } from "@/components/ui";
 
@@ -179,7 +180,7 @@ export default function GuidePage() {
 
         <Part id="texts" label="Part 3" title="Add your texts">
           <p className={p}>
-            You choose the customers, team and suppliers whose texts count as business. Your iPhone sends Tapd In its text notifications, and Tapd In immediately discards any that aren&apos;t from someone on your list: not saved, not
+            You choose the customers, team and suppliers whose texts count as business. Your iPhone sends Tapd In its texts, and Tapd In immediately discards any that aren&apos;t from someone on your list: not saved, not
             summarized, not sent to the AI. Do this part on your iPhone.
           </p>
           <Callout>
@@ -204,61 +205,65 @@ export default function GuidePage() {
             once, and it&apos;s how your phone sends texts to your account, so keep it to yourself.
           </p>
 
-          <Callout>
-            <strong className="font-semibold text-ink">On iOS 27 the Shortcuts screens changed.</strong> The steps below are for older iPhones. For the current steps, open the one-page
-            cheat sheet at <a href="/guide/iphone" className="underline underline-offset-4">tapdin.tech/guide/iphone</a>.
-          </Callout>
+          <ShortcutDownload className="mt-12" />
 
           <h3 className="mt-12 text-lg font-semibold tracking-tight">C. Build the automation on your iPhone</h3>
           <p className={`${p} mt-2`}>Open the Shortcuts app (blue and pink icon) and follow these steps in order.</p>
           <ol className="mt-6 flex flex-col gap-4">
-            <Step n="01" title="Start a new automation" shot="1">
-              Tap <strong className="font-semibold text-ink">Automation</strong> at the bottom, then the <strong className="font-semibold text-ink">+</strong> button, then
-              choose <strong className="font-semibold text-ink">Message</strong>.
+            <Step n="01" title="Start a new shortcut">
+              Tap the <strong className="font-semibold text-ink">+</strong> button to make a new shortcut. If it offers to build one for you, skip that and add the steps below yourself.
             </Step>
-            <Step n="02" title="Choose whose texts to send" shot="2">
-              Next to <strong className="font-semibold text-ink">Sender</strong>, tap <strong className="font-semibold text-ink">Choose</strong> and tap the people from
-              your list. Tap <strong className="font-semibold text-ink">Done</strong>. Only people saved in your Contacts can be picked.
+            <Step n="02" title="Add the trigger">
+              Search the actions for <strong className="font-semibold text-ink">When I receive a message</strong> (it is in the Automation group) and tap it. It sits at the top. If you see a box at
+              the very top that says <em>Receive … from Nowhere</em>, leave it alone.
             </Step>
-            <Step n="03" title="Make it run on its own" shot="3">
-              On the same screen, choose <strong className="font-semibold text-ink">Run Immediately</strong>, not Run After Confirmation. Look for{" "}
-              <strong className="font-semibold text-ink">Notify When Run</strong> and turn it off. A small banner from Shortcuts may still appear when a text arrives. That&apos;s normal. Tap <strong className="font-semibold text-ink">Next</strong>.
+            <Step n="03" title="Fill in the filter">
+              Under it, the row says <strong className="font-semibold text-ink">Message contains Text</strong>. Tap the grey <strong className="font-semibold text-ink">Text</strong> box and type a
+              single <strong className="font-semibold text-ink">space</strong>, then tap Done. Shortcuts won&apos;t switch the automation on while this is empty. Almost every text has a space in it, so this catches
+              nearly all of them.
             </Step>
-            <Step n="04" title="Create the shortcut" shot="4">
-              Tap <strong className="font-semibold text-ink">Create New Shortcut</strong>, search for{" "}
-              <strong className="font-semibold text-ink">Get Contents of URL</strong>, and tap it.
+            <Step n="04" title="Make it run on its own">
+              Check that <strong className="font-semibold text-ink">Automation</strong> is switched on, and that <strong className="font-semibold text-ink">Confirm Before Run</strong> is switched
+              off. A small banner from Shortcuts may still appear when a text arrives. That&apos;s normal.
             </Step>
-            <Step n="05" title="Paste your address" shot="5">
-              Tap the blue <strong className="font-semibold text-ink">URL</strong> word and paste the address you copied. Then tap the small arrow to show more options.
+            <Step n="05" title="Add Get Contents of URL">
+              Search the actions for <strong className="font-semibold text-ink">Get Contents of URL</strong> and tap it. Tap the blue <strong className="font-semibold text-ink">URL</strong> word, paste
+              the address you copied, then tap the small arrow to show more options.
             </Step>
-            <Step n="06" title="Choose how to send" shot="6">
+            <Step n="06" title="Choose how to send">
               Set <strong className="font-semibold text-ink">Method</strong> to <strong className="font-semibold text-ink">POST</strong>, and{" "}
               <strong className="font-semibold text-ink">Request Body</strong> to <strong className="font-semibold text-ink">Form</strong>.
             </Step>
-            <Step n="07" title="Add who it's from" shot="7">
+            <Step n="07" title="Add who it's from">
               Tap <strong className="font-semibold text-ink">Add new field</strong> and choose <strong className="font-semibold text-ink">Text</strong>. In the box called{" "}
-              <strong className="font-semibold text-ink">Key</strong>, type <code className="rounded bg-paper px-1.5 py-0.5 text-ink">from</code>. Tap in the Text box, tap{" "}
-              <strong className="font-semibold text-ink">Shortcut Input</strong> in the row above the keyboard, then tap the blue pill and choose{" "}
-              <strong className="font-semibold text-ink">Sender</strong>.
+              <strong className="font-semibold text-ink">Key</strong>, type <code className="rounded bg-paper px-1.5 py-0.5 text-ink">from</code>. For its value, tap the blue pill and choose <strong className="font-semibold text-ink">Sender</strong>.
             </Step>
-            <Step n="08" title="Add what they said" shot="8">
-              Add another field. Key: <code className="rounded bg-paper px-1.5 py-0.5 text-ink">text</code>. In its Text box, tap{" "}
-              <strong className="font-semibold text-ink">Shortcut Input</strong>, then tap the blue pill and choose{" "}
-              <strong className="font-semibold text-ink">Content</strong>.
+            <Step n="08" title="Add what they said">
+              Add another Text field. Key: <code className="rounded bg-paper px-1.5 py-0.5 text-ink">text</code>. For its value, tap the blue pill and choose <strong className="font-semibold text-ink">Content</strong>. The two fields must be
+              different: Sender for <em>from</em>, Content for <em>text</em>.
             </Step>
-            <Step n="09" title="Save it" shot="9">
-              Tap <strong className="font-semibold text-ink">Done</strong> in the top corner. You should see exactly one automation in your list.
+            <Step n="09" title="Save it">
+              Name it <strong className="font-semibold text-ink">Tapd In texts</strong> and tap <strong className="font-semibold text-ink">Done</strong>. You should see one automation in your list.
             </Step>
-            <Step n="10" title="Test it">
-              Ask someone from your list to text you. Within a minute, the text appears in your briefing marked <em>Text</em>. The{" "}
-              <strong className="font-semibold text-ink">Last text received</strong> line on the &quot;Set up texts&quot; page also updates.
+            <Step n="10" title="Check it's connected">
+              Tap the <strong className="font-semibold text-ink">play</strong> button once. It should answer <em>No text was sent</em>. That is the good result: it means your phone reached Tapd In and only
+              the message was missing. If you see a different error, check the pasted address.
+            </Step>
+            <Step n="11" title="Send a real test">
+              Ask someone from your list to text you. Within a minute or two, the text appears in your briefing marked <em>Text</em>, and the{" "}
+              <strong className="font-semibold text-ink">Last text received</strong> line on the &quot;Set up texts&quot; page updates.
             </Step>
           </ol>
+          <p className={`${p} mt-6`}>
+            <strong className="font-semibold text-ink">One-word texts.</strong> A single space only matches texts that contain a space, so a one-word reply like &quot;Yes&quot; is skipped. To catch those too,
+            make a second shortcut exactly like this one, with the letter <strong className="font-semibold text-ink">e</strong> in the filter instead of a space. If both run for the same text, Tapd In
+            keeps it only once.
+          </p>
 
           <h3 className="mt-12 text-lg font-semibold tracking-tight">D. When someone new texts you</h3>
           <p className={`${p} mt-2`}>
-            Save them in your Contacts. Open the automation in Shortcuts, tap the top section, and add them as a Sender. Then add their name and number in Tapd In. Their
-            first text arrives as a phone number, and tapping <strong className="font-semibold text-ink">Name this number</strong> under it labels it from then on.
+            Just add them in Tapd In, under <strong className="font-semibold text-ink">People whose texts count</strong>, with their number and their name exactly as it appears in
+            your iPhone Contacts. Nothing on your phone changes. Texts from anyone who isn&apos;t on the list are thrown away the moment they arrive.
           </p>
         </Part>
 

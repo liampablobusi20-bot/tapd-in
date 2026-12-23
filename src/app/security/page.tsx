@@ -71,7 +71,7 @@ export default function SecurityPage() {
                 message you already answered doesn&apos;t show as waiting.
               </>,
               <>
-                <strong className="font-medium text-ink">Texts from people you pick.</strong> Your iPhone sends us its text notifications, and we immediately
+                <strong className="font-medium text-ink">Texts from people you pick.</strong> Your iPhone sends us its texts, and we immediately
                 discard any that aren&apos;t from someone on your list: not saved, not summarized, not sent to the AI. For people on your list, the text is held only until
                 it&apos;s summarized, then deleted. If you&apos;d rather your phone did the filtering, so other people&apos;s texts never leave it, we can set that up with you.
               </>,
