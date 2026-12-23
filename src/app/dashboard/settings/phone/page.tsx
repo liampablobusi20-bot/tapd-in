@@ -56,11 +56,10 @@ export default async function PhoneGuidePage() {
   const guide = easy ? easySteps : steps;
   const { data: keyRows } = await supabase
     .from("inbox_text_keys")
-    .select("last_used_at")
+    .select("id, key_prefix, created_at, last_used_at")
     .is("revoked_at", null)
-    .order("last_used_at", { ascending: false, nullsFirst: false })
-    .limit(1);
-  const lastCheckIn = keyRows?.[0]?.last_used_at ?? null;
+    .order("created_at", { ascending: false });
+  const lastCheckIn = [...(keyRows ?? [])].map((k) => k.last_used_at).filter(Boolean).sort().pop() ?? null;
   const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/$/, "");
   const card = "mt-5 rounded-3xl border border-line bg-card p-7 sm:p-8";
 
@@ -114,7 +113,7 @@ export default async function PhoneGuidePage() {
       <div className={card}>
         <p className="font-medium">Your private address</p>
         <div className="mt-4">
-          <PhoneSetup origin={origin} />
+          <PhoneSetup origin={origin} keys={keyRows ?? []} />
         </div>
       </div>
 

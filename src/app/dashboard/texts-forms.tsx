@@ -127,7 +127,9 @@ export function KeyMaker() {
           start(async () => {
             setError(null);
             try {
-              setKey(await createTextKey());
+              const res = await createTextKey();
+              if ("error" in res) setError(res.error);
+              else setKey(res.key);
             } catch (err) {
               setError(err instanceof Error ? err.message : "Couldn't make a key.");
             }
@@ -182,7 +184,9 @@ export function ConversationButton({ messageId, count }: { messageId: string; co
   );
 }
 
-export function PhoneSetup({ origin }: { origin: string }) {
+export type KeyRow = { id: string; key_prefix: string; created_at: string; last_used_at: string | null };
+
+export function PhoneSetup({ origin, keys = [] }: { origin: string; keys?: KeyRow[] }) {
   const [pending, start] = useTransition();
   const [address, setAddress] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -214,6 +218,7 @@ export function PhoneSetup({ origin }: { origin: string }) {
   }
 
   return (
+    <div className="flex flex-col gap-4">
     <div className="flex flex-wrap items-center gap-3">
       <button
         type="button"
@@ -223,7 +228,9 @@ export function PhoneSetup({ origin }: { origin: string }) {
           start(async () => {
             setError(null);
             try {
-              setAddress(`${origin}/api/ingest/t/${await createTextKey()}`);
+              const res = await createTextKey();
+              if ("error" in res) setError(res.error);
+              else setAddress(`${origin}/api/ingest/t/${res.key}`);
             } catch (err) {
               setError(err instanceof Error ? err.message : "Couldn't make an address.");
             }
@@ -234,6 +241,31 @@ export function PhoneSetup({ origin }: { origin: string }) {
         {pending ? "Making…" : "Make my private address"}
       </button>
       {error && <span className="text-sm text-alert">{error}</span>}
+    </div>
+    {keys.length > 0 && (
+      <div>
+        <p className="text-sm text-muted">
+          Addresses already made ({keys.length} of 5). Disconnecting one stops the phone that uses it, so only remove ones you no longer need.
+        </p>
+        <ul className="mt-2 divide-y divide-line border-t border-line">
+          {keys.map((k) => (
+            <li key={k.id} className="flex items-center justify-between gap-4 py-3">
+              <div className="text-sm">
+                <p className="font-mono text-xs text-muted">{k.key_prefix}…</p>
+                <p className="text-xs text-faint">
+                  Made {new Date(k.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Phoenix" })}
+                  {" · "}
+                  {k.last_used_at
+                    ? `last used ${new Date(k.last_used_at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Phoenix" })}`
+                    : "never used"}
+                </p>
+              </div>
+              <RemoveItem id={k.id} kind="key" label="Disconnect" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
     </div>
   );
 }

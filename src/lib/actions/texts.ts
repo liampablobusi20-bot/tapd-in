@@ -48,23 +48,27 @@ export async function removeTextContact(id: string) {
 }
 
 // Makes a device key. The key itself is returned once and never stored, only its hash.
-export async function createTextKey(): Promise<string> {
+// Errors are returned, not thrown, because the live site hides the text of thrown errors.
+export type KeyResult = { key: string } | { error: string };
+export async function createTextKey(): Promise<KeyResult> {
   const { supabase, user } = await requireInboxOwner();
   const { count } = await supabase
     .from("inbox_text_keys")
     .select("id", { count: "exact", head: true })
     .eq("owner_id", user.id)
     .is("revoked_at", null);
-  if ((count ?? 0) >= MAX_KEYS) throw new Error("Remove an old key before making a new one.");
+  if ((count ?? 0) >= MAX_KEYS)
+    return { error: `You already have ${MAX_KEYS} private addresses. Disconnect the ones you no longer use in the list below, then try again.` };
 
   const { key, hash, prefix } = generateKey();
   const { error } = await createAdminClient()
     .from("inbox_text_keys")
     .insert({ owner_id: user.id, key_hash: hash, key_prefix: prefix });
-  if (error) throw new Error(error.message);
+  if (error) return { error: "Couldn't make an address just now. Please try again in a minute." };
   await logActivity(user.id, "phone_key_created");
   revalidatePath("/dashboard/settings");
-  return key;
+  revalidatePath("/dashboard/settings/phone");
+  return { key };
 }
 
 export async function revokeTextKey(id: string) {
@@ -77,6 +81,7 @@ export async function revokeTextKey(id: string) {
   if (error) throw new Error(error.message);
   await logActivity(user.id, "phone_key_revoked");
   revalidatePath("/dashboard/settings");
+  revalidatePath("/dashboard/settings/phone");
 }
 
 export type ConversationResult = { summary: string; count: number } | { error: string };
