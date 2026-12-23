@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsLink } from "@/components/cookie-banner";
 import { Wordmark, btnPrimary } from "@/components/ui";
 import { CONTACTS, SITE, appEnabled } from "@/lib/site";
 import { StickyHeader } from "@/components/motion";
@@ -82,6 +83,10 @@ export function SiteFooter() {
           <a href="/terms" className="transition-colors hover:text-ink">
             Terms of Service
           </a>
+          <a href="/cookies" className="transition-colors hover:text-ink">
+            Cookie Policy
+          </a>
+          <CookieSettingsLink className="transition-colors hover:text-ink" />
           <span>
             &copy; {new Date().getFullYear()} {SITE.name}
           </span>

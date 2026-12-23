@@ -1,14 +1,8 @@
 import * as Sentry from "@sentry/nextjs";
-import { scrubBreadcrumb, scrubEvent } from "@/lib/sentry-scrub";
+import { readConsent } from "@/lib/consent";
+import { startErrorReporting } from "@/lib/sentry-client";
 
-Sentry.init({
-  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  // Errors are reported without what people wrote, who they are, or any keys.
-  sendDefaultPii: false,
-  tracesSampleRate: 0.1,
-  beforeSend: scrubEvent,
-  beforeSendTransaction: scrubEvent,
-  beforeBreadcrumb: scrubBreadcrumb,
-});
+// Nothing is sent from the browser unless the visitor accepted. See components/cookie-banner.tsx.
+if (readConsent() === "all") startErrorReporting();
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

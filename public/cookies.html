@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cookie Policy — Tapd In</title>
+<meta name="description" content="Cookie Policy for Tapd In" />
+<style>
+  :root {
+    --bg: #000000;
+    --text: #ffffff;
+    --text-muted: #a3a3a0;
+    --border: #262626;
+    --accent: #ffffff;
+    --card-bg: #0d0d0d;
+  }
+  html { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+  header {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1, h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 2.4rem;
+    margin: 0 0 8px;
+    letter-spacing: -0.03em;
+  }
+  .updated {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+  .intro {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 28px 0 40px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  h2 {
+    font-size: 1.45rem;
+    margin: 44px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h2 .num {
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  p { margin: 0 0 14px; color: var(--text); }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  strong { font-weight: 600; }
+  a { color: var(--accent); }
+  .summary {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px 6px;
+    margin: 0 0 8px;
+  }
+  .summary h3 {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-muted); font-weight: 500; font-size: 13px; }
+  td code { font-size: 13px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Cookie Policy</h1>
+      <p class="updated">Tapd In · Last updated: December 22, 2026</p>
+    </header>
+
+    <p class="intro">
+      This page explains the cookies Tapd In uses and the one optional thing you can turn off. It goes with our <a href="/privacy">Privacy Policy</a>. A cookie is a small file your browser keeps for a website.
+    </p>
+
+    <div class="summary">
+      <h3>In short</h3>
+      <ul>
+        <li>We use only the cookies the site needs to work: staying signed in, keeping sign-in secure, connecting Outlook, and remembering this choice.</li>
+        <li>We use no advertising cookies and no analytics or tracking cookies.</li>
+        <li>You can accept or decline optional browser error reports. The site works the same either way.</li>
+        <li>You can change your mind any time with <strong>Cookie settings</strong> in the footer of every page.</li>
+      </ul>
+    </div>
+
+    <h2><span class="num">1.</span>Cookies we always use</h2>
+    <p>These cannot be turned off here because the service does not work without them. They are not used to track you or to show ads.</p>
+    <table>
+      <tr><th>Name</th><th>What it is for</th><th>How long</th></tr>
+      <tr><td><code>sb-…-auth-token</code></td><td>Keeps you signed in and protects your account (set by our sign-in provider, Supabase). It may be split across more than one cookie.</td><td>Until you sign out or the sign-in expires</td></tr>
+      <tr><td><code>ms_oauth_state</code>, <code>ms_oauth_feature</code></td><td>Protect the step where you connect your Outlook account, so the connection can only be finished by the person who started it.</td><td>10 minutes at most, then deleted</td></tr>
+      <tr><td><code>tapdin_consent</code></td><td>Remembers your choice on this page, so we don't ask again on every visit.</td><td>1 year</td></tr>
+    </table>
+    <p>If you block these in your browser, you will not be able to sign in.</p>
+
+    <h2><span class="num">2.</span>What you can accept or decline</h2>
+    <p><strong>Error reports from your browser.</strong> If you accept, when something breaks while you use our website, your browser sends a short technical report to our error-monitoring service, Sentry. It contains things like the page address, the type of browser, and what went wrong, and sometimes a record of recent page changes. We set it up not to include what you wrote, who you are, or any private addresses or keys. As with any request across the internet, Sentry's servers receive the connection.</p>
+    <p>If you decline, nothing is sent from your browser, and the site works the same. This option does not set any advertising or analytics cookie, because we have none.</p>
+    <p>Separately, if something fails on our own servers, we record the error without any message content. That is part of running the service and does not depend on this choice.</p>
+
+    <h2><span class="num">3.</span>Changing your choice</h2>
+    <p>Choose <strong>Cookie settings</strong> in the footer of any page to see the choice again and switch it. You can also delete cookies at any time in your browser settings. If you do, we will ask again the next time you visit.</p>
+
+    <h2><span class="num">4.</span>Other cookies</h2>
+    <p>We do not use advertising, social media, or analytics cookies. Pages on other websites that we link to, such as Microsoft when you connect Outlook, have their own cookie rules.</p>
+
+    <h2><span class="num">5.</span>Changes and contact</h2>
+    <p>If we ever add a cookie or tool that is not listed here, we will update this page and ask you again before it is used. Questions? Email <a href="mailto:liamotapdin@gmail.com">liamotapdin@gmail.com</a>.</p>
+
+    <footer>
+      &copy; 2026 Tapd In. All rights reserved. &middot; <a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms of Service</a>
+    </footer>
+  </div>
+</body>
+</html>

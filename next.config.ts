@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/privacy", destination: "/privacy.html" },
       { source: "/terms", destination: "/terms.html" },
+      { source: "/cookies", destination: "/cookies.html" },
     ];
   },
 };

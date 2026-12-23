@@ -47,7 +47,9 @@ const steps = [
   {
     n: "02",
     title: "Set up your iPhone, once",
-    body: "Download our shortcut, or follow the step-by-step guide. It takes about ten minutes, and you don't change your number.",
+    body: SHORTCUT_URL
+      ? "Add our shortcut, or follow the step-by-step guide. It takes about ten minutes, and you don't change your number."
+      : "Follow the step-by-step guide. It takes about ten minutes, and you don't change your number.",
   },
   {
     n: "03",

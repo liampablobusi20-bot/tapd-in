@@ -8,8 +8,8 @@ export function ShortcutDownload({ className = "" }: { className?: string }) {
     <div className={`rounded-3xl border border-line bg-card p-6 sm:p-7 ${className}`}>
       <p className="font-semibold tracking-tight">Want a head start? Add our shortcut.</p>
       <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-muted">
-        Open this page on your iPhone and tap the button to add the ready-made shortcut. It asks for your private address, which you make in Settings
-        (step B). Then switch it on and send a test text. If anything doesn&apos;t match, the steps below always work.
+        Open this page on your iPhone and tap the button to add the ready-made shortcut. Then open it, paste your private address (made in step B) into the
+        Get Contents of URL step, switch it on, and send a test text. If anything doesn&apos;t match, the steps below always work.
       </p>
       <a href={SHORTCUT_URL} className={`${btnPrimary} mt-4`}>
         Add the shortcut

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHORTCUT_URL } from "@/lib/site";
 import Link from "next/link";
 import { btnPrimary, btnSecondary, eyebrow, Wordmark } from "@/components/ui";
 import { composeDigest, type DigestMessage, type DigestOwed } from "@/lib/inbox/digest";
@@ -310,7 +311,7 @@ export default function DemoPage() {
           <div className="mt-6 grid gap-8 sm:grid-cols-3">
             {[
               ["Build your list", "Add the customers, team and suppliers whose texts count. Everyone else's are thrown away the moment they arrive."],
-              ["Set up your iPhone", "Download our shortcut or follow the guide. About ten minutes, once, with no new number."],
+              ["Set up your iPhone", SHORTCUT_URL ? "Add our shortcut or follow the guide. About ten minutes, once, with no new number." : "Follow the step-by-step guide. About ten minutes, once, with no new number."],
               ["Read it over coffee", "One briefing, with anything urgent at the top. The whole week arrives by email on Monday."],
             ].map(([title, body]) => (
               <div key={title}>
