@@ -4,8 +4,8 @@ import { DemoVideo } from "@/components/demo-video";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "A 35-second look at Tapd In",
-  description: "A short animated walkthrough of Tapd In, with an AI voice and made-up examples.",
+  title: "A short look at Tapd In",
+  description: "A short walkthrough of Tapd In, with made-up examples.",
 };
 
 export default function VideoPage() {
@@ -18,9 +18,9 @@ export default function VideoPage() {
         </a>
       </header>
       <main className="mx-auto max-w-4xl px-6 pb-24 pt-6 sm:pt-12">
-        <p className={eyebrow}>35 seconds</p>
+        <p className={eyebrow}>40 seconds</p>
         <h1 className="mt-4 font-display text-4xl leading-[1.05] tracking-tight sm:text-6xl">What Tapd In does.</h1>
-        <p className="mt-4 max-w-xl text-muted">An animated walkthrough narrated by an AI voice. Every name and message in it is made up.</p>
+        <p className="mt-4 max-w-xl text-muted">Six short steps, with optional quiet music. Every name and message in it is made up.</p>
         <div className="mt-10">
           <DemoVideo />
         </div>
