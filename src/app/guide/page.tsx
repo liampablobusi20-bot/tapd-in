@@ -204,17 +204,6 @@ export default function GuidePage() {
             once, and it&apos;s how your phone sends texts to your account, so keep it to yourself.
           </p>
 
-          <div className="mt-12 rounded-3xl border border-line bg-card p-6 sm:p-7">
-            <p className="font-semibold tracking-tight">Want a head start? Download the shortcut.</p>
-            <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-muted">
-              Open this page on your iPhone and tap the button to add our ready-made shortcut. It&apos;s experimental. If it doesn&apos;t work for you, the steps below
-              always do.
-            </p>
-            <a href="/TapdIn.shortcut" className={`${btnPrimary} mt-4`}>
-              Download the shortcut
-            </a>
-          </div>
-
           <Callout>
             <strong className="font-semibold text-ink">On iOS 27 the Shortcuts screens changed.</strong> The steps below are for older iPhones. For the current steps, open the one-page
             cheat sheet at <a href="/guide/iphone" className="underline underline-offset-4">tapdin.tech/guide/iphone</a>.

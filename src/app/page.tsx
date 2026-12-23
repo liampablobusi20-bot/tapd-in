@@ -176,14 +176,11 @@ export default async function Home() {
                 <div>
                   <h3 className="font-display text-2xl tracking-tight">Already have an account?</h3>
                   <p className="mt-2 max-w-lg leading-relaxed text-muted">
-                    Get your iPhone set up. The download is an experimental one-tap shortcut. If it misbehaves, the step-by-step guide always works.
+                    Get your iPhone set up with the step-by-step guide. It takes about ten minutes, once.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <a href="/TapdIn.shortcut" className={btnPrimary}>
-                    Download the shortcut
-                  </a>
-                  <Link href="/guide#texts" className={btnSecondary}>
+                  <Link href="/guide#texts" className={btnPrimary}>
                     Step-by-step guide
                   </Link>
                 </div>
