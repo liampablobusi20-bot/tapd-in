@@ -10,6 +10,11 @@ import { pausedOwnerIds } from "@/lib/inbox/access";
 import { guessWord } from "@/lib/inbox/chips";
 import type { Details } from "@/lib/inbox/details";
 import { TITLE_BATCH, writeTitles } from "@/lib/inbox/titles";
+import { logActivity } from "@/lib/inbox/activity-log";
+import { applyConfigPatch, getConfig } from "@/lib/inbox/config-store";
+import { MAX_REMOVED, nameKey, type RemovedPerson } from "@/lib/inbox/config";
+import { personKey } from "@/lib/inbox/people";
+import { formatPhone } from "@/lib/inbox/texts";
 
 export type CatchUpResult = { summary: string } | { error: string };
 
@@ -96,4 +101,83 @@ export async function addMissingTitles() {
     }
   }
   if (saved) revalidatePath("/dashboard", "layout");
+}
+
+export type RemoveResult = { ok: true } | { ok: false; error: string };
+
+// Takes someone off the People page for good: they come off the text list, their notes are deleted,
+// and anything new from them is thrown away as it arrives.
+export async function removePerson(key: string): Promise<RemoveResult> {
+  const { supabase, user } = await requireInboxOwner();
+  const failed: RemoveResult = { ok: false, error: "That didn't work. Try again." };
+  if (!key || key.length > 200) return failed;
+
+  // Read in pages: one request returns at most 1,000 rows.
+  const mine: { id: string; sender_name: string | null; sender_address: string | null }[] = [];
+  for (let from = 0; from < 50_000; from += 1000) {
+    const { data, error } = await supabase
+      .from("inbox_messages")
+      .select("id, sender_name, sender_address")
+      .eq("owner_id", user.id)
+      .order("id", { ascending: true })
+      .range(from, from + 999);
+    if (error) return failed;
+    mine.push(...(data ?? []).filter((m) => personKey(m.sender_name, m.sender_address) === key));
+    if ((data?.length ?? 0) < 1000) break;
+  }
+  if (mine.length === 0) return { ok: true };
+
+  const named = mine.find((m) => m.sender_name && /[a-z]/i.test(m.sender_name))?.sender_name ?? null;
+  const handles = new Set(mine.map((m) => m.sender_address?.trim().toLowerCase()).filter((h): h is string => Boolean(h)));
+  const { data: contactRows, error: contactError } = await supabase.from("inbox_text_contacts").select("name, handle").eq("owner_id", user.id);
+  if (contactError) return failed;
+  const contacts = (contactRows ?? []).filter((c) => handles.has(c.handle) || (named !== null && nameKey(c.name) !== "" && nameKey(c.name) === nameKey(named)));
+  for (const c of contacts) handles.add(c.handle);
+
+  const person: RemovedPerson = {
+    id: crypto.randomUUID(),
+    name: named ?? formatPhone([...handles][0] ?? key),
+    handles: [...handles],
+    contacts,
+  };
+  const others = (await getConfig(user.id)).removedPeople.filter((p) => !p.handles.some((h) => handles.has(h)));
+  if (others.length >= MAX_REMOVED) return { ok: false, error: "Your removed list is full. Allow someone again in Settings first." };
+  // Blocked first, so nothing new slips in while the rest is deleted.
+  const saved = await applyConfigPatch(user.id, { removedPeople: [...others, person] }, "customer", "Removed a person", { log: false });
+  if (!saved.ok) return failed;
+
+  const admin = createAdminClient();
+  if (handles.size) {
+    for (const table of ["inbox_text_contacts", "inbox_text_suggestions"] as const) {
+      const { error } = await admin.from(table).delete().eq("owner_id", user.id).in("handle", [...handles]);
+      if (error) return failed;
+    }
+  }
+  for (let i = 0; i < mine.length; i += 100) {
+    const { error } = await admin.from("inbox_messages").delete().eq("owner_id", user.id).in("id", mine.slice(i, i + 100).map((m) => m.id));
+    if (error) return failed;
+  }
+  await admin.from("inbox_person_marks").delete().eq("owner_id", user.id).eq("person_key", key);
+  await logActivity(user.id, "text_person_removed");
+  revalidatePath("/dashboard", "layout");
+  return { ok: true };
+}
+
+// "Allow again" in Settings. New messages count from now on; deleted notes don't come back.
+export async function restorePerson(id: string): Promise<RemoveResult> {
+  const { supabase, user } = await requireInboxOwner();
+  const removed = (await getConfig(user.id)).removedPeople;
+  const person = removed.find((p) => p.id === id);
+  if (!person) return { ok: true };
+  if (person.contacts.length) {
+    const { error } = await supabase
+      .from("inbox_text_contacts")
+      .upsert(person.contacts.map((c) => ({ owner_id: user.id, name: c.name, handle: c.handle })), { onConflict: "owner_id,handle" });
+    if (error) return { ok: false, error: "That didn't work. Try again." };
+  }
+  const saved = await applyConfigPatch(user.id, { removedPeople: removed.filter((p) => p.id !== id) }, "customer", "Allowed a person again", { log: false });
+  if (!saved.ok) return { ok: false, error: "That didn't work. Try again." };
+  await logActivity(user.id, "text_person_added");
+  revalidatePath("/dashboard", "layout");
+  return { ok: true };
 }

@@ -9,6 +9,7 @@ import { CategoryForm, CopyAddress, NameForm, RemoveButton, TestDigestButton } f
 import { ContactForm, KeyMaker, RemoveItem, SuggestionRow, SuggestionsToggle } from "../texts-forms";
 import { formatPhone } from "@/lib/inbox/texts";
 import { DeleteDataForm } from "../delete-data";
+import { RemovedPeople } from "../removed-people";
 import { TwoStepCard } from "../two-step";
 import { BillingCard } from "../billing-card";
 import { TextsModeCard } from "../texts-mode";
@@ -356,6 +357,16 @@ export default async function SettingsPage({
           </div>
         </div>
       </section>
+      )}
+
+      {config.removedPeople.length > 0 && (
+        <section className="mt-14">
+          <h2 className="text-lg font-semibold tracking-tight">Removed people</h2>
+          <p className="mt-1.5 max-w-lg text-muted">New messages from them are thrown away and never summarized.</p>
+          <div className={card}>
+            <RemovedPeople people={config.removedPeople.map((p) => ({ id: p.id, name: p.name }))} />
+          </div>
+        </section>
       )}
 
       <section className="mt-14">

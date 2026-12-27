@@ -1,4 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getConfig } from "@/lib/inbox/config-store";
+import { isRemoved } from "@/lib/inbox/config";
 
 const MAX_SUGGESTIONS = 200;
 
@@ -6,6 +8,9 @@ const MAX_SUGGESTIONS = 200;
 // number is kept, never anything the person said. The caller checks the owner turned this on.
 export async function recordSuggestion(ownerId: string, handle: string): Promise<boolean> {
   const supabase = createAdminClient();
+
+  // Someone the owner removed isn't offered again.
+  if (isRemoved((await getConfig(ownerId)).removedPeople, { address: handle })) return false;
 
   // Already on the list means nothing to suggest.
   const { data: contact } = await supabase

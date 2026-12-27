@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { ingestMessage, processPending } from "@/lib/inbox/process";
 import { ownerFromKey } from "@/lib/inbox/text-auth";
 import { getConfig } from "@/lib/inbox/config-store";
+import { isRemoved } from "@/lib/inbox/config";
 import { intakeDecision, matchListedPerson, senderHandle } from "@/lib/inbox/text-intake";
 import { recordSuggestion } from "@/lib/inbox/text-suggestions";
 
@@ -59,6 +60,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ key
   const handle = person?.handle ?? senderHandle(number, from);
   const senderName = person?.name ?? (from || null);
   const onList = Boolean(person);
+  // Someone the owner removed is thrown away before anything is saved, however the phone is set up.
+  if (isRemoved(config.removedPeople, { name: senderName, address: handle })) return NextResponse.json({ ok: true, stored: false });
   const phoneAskedForCheck = new URL(request.url).searchParams.get("v") === "2";
   if (intakeDecision({ mode: config.textsMode, phoneAskedForCheck, onList }) === "drop") {
     // Nothing about this text is kept. The one exception is the owner's own opt-in: if they asked to be

@@ -19,6 +19,35 @@ export type Features = {
   owedToYou: boolean;
 };
 
+// Someone the owner removed. Their messages are thrown away as they arrive. contacts holds the people
+// that were on the text list, so "Allow again" can put them back.
+export type RemovedPerson = { id: string; name: string; handles: string[]; contacts: { name: string; handle: string }[] };
+
+export const MAX_REMOVED = 500;
+
+export function isRemoved(removed: RemovedPerson[], sender: { name?: string | null; address?: string | null }): boolean {
+  const address = (sender.address ?? "").trim().toLowerCase();
+  const key = nameKey(sender.name);
+  return removed.some((p) => (address !== "" && p.handles.includes(address)) || (key !== "" && nameKey(p.name) === key));
+}
+
+function cleanRemoved(v: unknown): RemovedPerson[] | null {
+  if (!Array.isArray(v) || v.length > MAX_REMOVED) return null;
+  const text = (x: unknown) => (typeof x === "string" ? x.trim().slice(0, 120) : "");
+  return v.flatMap((raw) => {
+    const p = (raw ?? {}) as Record<string, unknown>;
+    const id = text(p.id);
+    const name = text(p.name);
+    const handles = (Array.isArray(p.handles) ? p.handles : []).map((h) => text(h).toLowerCase()).filter(Boolean).slice(0, 20);
+    const contacts = (Array.isArray(p.contacts) ? p.contacts : []).slice(0, 20).flatMap((c) => {
+      const entry = (c ?? {}) as Record<string, unknown>;
+      const contact = { name: text(entry.name), handle: text(entry.handle) };
+      return contact.name && contact.handle ? [contact] : [];
+    });
+    return id && name ? [{ id, name, handles, contacts }] : [];
+  });
+}
+
 export type AccountConfig = {
   // Extra guidance for how this person's messages are judged, in plain words.
   triageNotes: string;
@@ -36,6 +65,8 @@ export type AccountConfig = {
   quietFromHour: number;
   quietUntilHour: number;
   features: Features;
+  // People the owner removed from the People page.
+  removedPeople: RemovedPerson[];
 };
 
 export const DEFAULT_FEATURES: Features = {
@@ -57,6 +88,7 @@ export const DEFAULT_CONFIG: AccountConfig = {
   quietFromHour: 22,
   quietUntilHour: 6,
   features: DEFAULT_FEATURES,
+  removedPeople: [],
 };
 
 export const LIMITS = { triageNotes: 1200, listItems: 50, itemLength: 120 };
@@ -104,6 +136,12 @@ export function validatePatch(input: unknown): Validated {
         else patch[key as "alwaysUrgent" | "ignoreSenders"] = list;
         break;
       }
+      case "removedPeople": {
+        const list = cleanRemoved(value);
+        if (!list) errors.push(`removedPeople must be a list of up to ${MAX_REMOVED} people.`);
+        else patch.removedPeople = list;
+        break;
+      }
       case "summaryStyle":
         if (value !== "short" && value !== "normal") errors.push('summaryStyle must be "short" or "normal".');
         else patch.summaryStyle = value;
@@ -143,7 +181,7 @@ export function validatePatch(input: unknown): Validated {
 // Lenient: used when reading what is stored. Anything invalid falls back to the default,
 // so a bad record can never break an account.
 export function resolveConfig(stored: unknown): AccountConfig {
-  const base: AccountConfig = { ...DEFAULT_CONFIG, alwaysUrgent: [], ignoreSenders: [], features: { ...DEFAULT_FEATURES } };
+  const base: AccountConfig = { ...DEFAULT_CONFIG, alwaysUrgent: [], ignoreSenders: [], removedPeople: [], features: { ...DEFAULT_FEATURES } };
   if (!stored || typeof stored !== "object" || Array.isArray(stored)) return base;
   const s = stored as Record<string, unknown>;
   if (typeof s.triageNotes === "string") base.triageNotes = s.triageNotes.slice(0, LIMITS.triageNotes);
@@ -151,6 +189,8 @@ export function resolveConfig(stored: unknown): AccountConfig {
   if (urgent) base.alwaysUrgent = urgent;
   const ignore = cleanList(s.ignoreSenders);
   if (ignore) base.ignoreSenders = ignore;
+  const removed = cleanRemoved(s.removedPeople);
+  if (removed) base.removedPeople = removed;
   if (s.summaryStyle === "short") base.summaryStyle = "short";
   if (s.textsMode === "easy") base.textsMode = "easy";
   if (typeof s.urgentVipOnly === "boolean") base.urgentVipOnly = s.urgentVipOnly;
@@ -178,6 +218,7 @@ export function toStored(config: AccountConfig): Record<string, unknown> {
   if (config.triageNotes !== d.triageNotes) out.triageNotes = config.triageNotes;
   if (config.alwaysUrgent.length) out.alwaysUrgent = config.alwaysUrgent;
   if (config.ignoreSenders.length) out.ignoreSenders = config.ignoreSenders;
+  if (config.removedPeople.length) out.removedPeople = config.removedPeople;
   if (config.summaryStyle !== d.summaryStyle) out.summaryStyle = config.summaryStyle;
   if (config.textsMode !== d.textsMode) out.textsMode = config.textsMode;
   if (config.urgentVipOnly !== d.urgentVipOnly) out.urgentVipOnly = config.urgentVipOnly;
@@ -201,6 +242,8 @@ export function describeChange(before: AccountConfig, after: AccountConfig): str
   };
   listDiff("Always urgent", before.alwaysUrgent, after.alwaysUrgent);
   listDiff("Ignored senders", before.ignoreSenders, after.ignoreSenders);
+  // Counted, never named: this line can show in logs.
+  if (JSON.stringify(before.removedPeople) !== JSON.stringify(after.removedPeople)) lines.push(`Removed people: ${after.removedPeople.length}`);
   if (before.summaryStyle !== after.summaryStyle) lines.push(`Summary style: ${after.summaryStyle}`);
   if (before.textsMode !== after.textsMode) lines.push(`Texts mode: ${after.textsMode}`);
   if (before.urgentVipOnly !== after.urgentVipOnly) lines.push(`Urgent alerts only for always-urgent senders: ${after.urgentVipOnly ? "on" : "off"}`);

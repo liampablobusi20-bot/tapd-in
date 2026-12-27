@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { requireInboxOwner } from "@/lib/inbox/require-owner";
 import { logActivity } from "@/lib/inbox/activity-log";
 import { applyConfigPatch } from "@/lib/inbox/config-store";
+import { allowAgain } from "@/lib/inbox/removed";
 import { parseContactList, type ImportSkip } from "@/lib/inbox/contact-import";
 import { formatPhone, generateKey, normalizeHandle } from "@/lib/inbox/texts";
 import { conversationKey, groupConversations } from "@/lib/inbox/conversations";
@@ -31,6 +32,7 @@ export async function addTextContact(formData: FormData) {
     .from("inbox_text_contacts")
     .upsert({ owner_id: user.id, name, handle }, { onConflict: "owner_id,handle" });
   if (error) throw new Error(error.message);
+  await allowAgain(user.id, [{ name, handle }]);
   await logActivity(user.id, "text_person_added");
   revalidatePath("/dashboard/settings");
 }
@@ -143,6 +145,7 @@ export async function nameTextNumber(handleRaw: string, nameRaw: string) {
     .from("inbox_text_contacts")
     .upsert({ owner_id: user.id, handle, name }, { onConflict: "owner_id,handle" });
   if (error) throw new Error(error.message);
+  await allowAgain(user.id, [{ name, handle }]);
 
   await createAdminClient()
     .from("inbox_messages")
@@ -179,6 +182,7 @@ export async function resolveSuggestion(id: string, action: "add" | "ignore", na
       .from("inbox_text_contacts")
       .upsert({ owner_id: user.id, handle: suggestion.handle, name: clean }, { onConflict: "owner_id,handle" });
     if (error) throw new Error(error.message);
+    await allowAgain(user.id, [{ name: clean, handle: suggestion.handle }]);
     await supabase.from("inbox_text_suggestions").delete().eq("id", id).eq("owner_id", user.id);
   } else {
     await supabase.from("inbox_text_suggestions").update({ status: "ignored" }).eq("id", id).eq("owner_id", user.id);
@@ -258,6 +262,8 @@ export async function importContacts(text: string): Promise<ImportResult> {
   const { supabase, user } = await requireInboxOwner();
   const parsed = parseContactList(text.slice(0, 200_000));
   if (parsed.tooMany) return { ok: false, error: "That's more than 500 people at once. Please paste them in smaller groups." };
+  // Pasting someone in is asking for them again.
+  await allowAgain(user.id, parsed.entries);
   const existing = await existingHandles(user.id, parsed.entries.map((e) => e.handle));
   const fresh = parsed.entries.filter((e) => !existing.has(e.handle));
   if (fresh.length === 0) return { ok: true, added: 0, alreadyOnList: parsed.entries.length };

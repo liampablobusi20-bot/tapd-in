@@ -61,6 +61,7 @@ export default async function PreviewPage({ searchParams }: { searchParams: Prom
           </div>
           <div className="mt-6">
             <PeopleList
+              demo
               hrefBase={HREF}
               people={Object.entries(people).map(([k, p]) => ({
                 key: k,

@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { costMicros, type Usage } from "@/lib/inbox/pricing";
 import { getConfigs } from "@/lib/inbox/config-store";
-import { senderMatches, type AccountConfig } from "@/lib/inbox/config";
+import { isRemoved, senderMatches, type AccountConfig } from "@/lib/inbox/config";
 import { pausedOwnerIds } from "@/lib/inbox/access";
 import {
   buildTriageSystem,
@@ -130,8 +130,11 @@ export async function processPending(limit = BATCH) {
     };
 
     const config = configs.get(row.owner_id)!;
-    // Senders this account chose to ignore are never summarized or shown, and their text is discarded.
-    const reason = skipReason(message) ?? (senderMatches(config.ignoreSenders, { name: row.sender_name, address: row.sender_address }) ? "ignored-sender" : null);
+    // Senders this account chose to ignore or removed are never summarized or shown, and their text is discarded.
+    const sender = { name: row.sender_name, address: row.sender_address };
+    const reason =
+      skipReason(message) ??
+      (senderMatches(config.ignoreSenders, sender) ? "ignored-sender" : isRemoved(config.removedPeople, sender) ? "removed-person" : null);
     if (reason) {
       await supabase
         .from("inbox_messages")
