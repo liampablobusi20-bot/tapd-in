@@ -1,12 +1,12 @@
 import { whenLabel } from "@/lib/inbox/events";
-import { hasEvent, phoenixDay, type FactMessage } from "@/lib/inbox/person-facts";
-import { FactCards } from "./fact-cards";
+import { hasEvent } from "@/lib/inbox/chips";
+import { billable, phoenixDay, type FactMessage } from "@/lib/inbox/person-facts";
 import { InvoiceSheet, type SheetLine } from "./invoice-sheet";
 
 const DEFAULT_DAYS = 30;
 
-// The fact cards and the invoice sheet for one person. Used by the real page and by the sample preview.
-export function PersonFactsView({
+// The invoice sheet for one person, folded away until asked for. Used by the real page and by the sample preview.
+export function InvoiceBlock({
   personKey,
   billTo,
   contact,
@@ -26,7 +26,7 @@ export function PersonFactsView({
 }) {
   const stamp = (m: FactMessage) => ({ at: new Date(m.received_at).toISOString(), day: phoenixDay(m.received_at) });
   const lines: SheetLine[] = messages.flatMap((m) =>
-    (m.details?.items ?? []).map((item, i) => ({
+    billable(m).map((item, i) => ({
       ...stamp(m),
       id: `${m.id}-${i}`,
       label: item.label,
@@ -41,9 +41,14 @@ export function PersonFactsView({
   const defaultFrom = billed ? phoenixDay(billed) : phoenixDay(new Date(nowMs - DEFAULT_DAYS * 86_400_000).toISOString());
 
   return (
-    <>
-      <FactCards messages={messages} today={phoenixDay(new Date(nowMs).toISOString())} demo={demo} />
-      {(lines.length > 0 || jobs.length > 0) && (
+    <details className="group mt-6 rounded-3xl border border-line bg-card">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-6 py-4 font-medium [&::-webkit-details-marker]:hidden">
+        Get ready to invoice
+        <span aria-hidden className="text-faint transition-transform group-open:rotate-90">
+          ›
+        </span>
+      </summary>
+      <div className="border-t border-line p-6">
         <InvoiceSheet
           // Starts over when the billed date changes.
           key={billed ?? "never"}
@@ -57,7 +62,7 @@ export function PersonFactsView({
           defaultFrom={defaultFrom}
           demo={demo}
         />
-      )}
-    </>
+      </div>
+    </details>
   );
 }

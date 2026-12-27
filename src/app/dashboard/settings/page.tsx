@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import Link from "next/link";
 import { AddToHomeScreenButton } from "@/components/add-to-home-screen-button";
 import { btnPrimary, btnSecondary, eyebrow } from "@/components/ui";
-import { CategoryForm, CopyAddress, NameForm, RemoveButton } from "../inbox-forms";
+import { CategoryForm, CopyAddress, NameForm, RemoveButton, TestDigestButton } from "../inbox-forms";
 import { ContactForm, KeyMaker, RemoveItem, SuggestionRow, SuggestionsToggle } from "../texts-forms";
 import { formatPhone } from "@/lib/inbox/texts";
 import { DeleteDataForm } from "../delete-data";
@@ -109,8 +109,8 @@ export default async function SettingsPage({
         {connected && (
           <p className="mt-5 rounded-2xl bg-accent-soft px-5 py-3 text-sm text-accent">
             {connected === "calendar"
-              ? "Meeting briefs are on. Your next meetings will show at the top of your briefing."
-              : "Connected. Your recent mail will appear in your briefing within a few minutes."}
+              ? "Meeting briefs are on. Your next meetings will show under Coming up on the People page."
+              : "Connected. Your recent mail will show up under People within a few minutes."}
           </p>
         )}
         {connect_error && (
@@ -166,7 +166,7 @@ export default async function SettingsPage({
         <section className="mt-14">
           <h2 className="text-lg font-semibold tracking-tight">Meeting briefs</h2>
           <p className="mt-1.5 max-w-lg text-muted">
-            Optional. Before a meeting, your briefing shows what you know about the people coming: what you owe them, what they owe you,
+            Optional. Before a meeting, the People page shows what you know about the people coming: what you owe them, what they owe you,
             and the latest from them. It needs one more permission, to read your calendar. Tapd In only reads the title, time, and
             attendees of the next day or so, never notes or attachments, and stores none of it.
           </p>
@@ -384,9 +384,12 @@ export default async function SettingsPage({
 
       <section className="mt-14">
         <h2 className="text-lg font-semibold tracking-tight">Your name</h2>
-        <p className="mt-1.5 max-w-lg text-muted">Used to greet you at the top of your briefing.</p>
+        <p className="mt-1.5 max-w-lg text-muted">Used to greet you in your weekly email.</p>
         <div className={card}>
           <NameForm defaultValue={profile?.display_name ?? ""} />
+          <div className="mt-5">
+            <TestDigestButton />
+          </div>
         </div>
       </section>
 

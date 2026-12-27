@@ -2,7 +2,8 @@
 // invoice outline built from the ones the owner ticks. No imports, so it is easy to test.
 
 export type Item = { label: string; amount: number | null };
-export type Details = { items: Item[]; address: string | null };
+// tag: one to three words saying what the message is about ("Gate code"), for the small tab it shows as.
+export type Details = { items: Item[]; address: string | null; tag?: string };
 
 const MAX_ITEMS = 8;
 const MAX_AMOUNT = 10_000_000;
@@ -31,7 +32,14 @@ function addressInText(address: string, text: string): boolean {
   return words.length > 0 && words.some((w) => haystack.includes(w));
 }
 
-export function cleanDetails(items: unknown, address: unknown, sourceText: string): Details | null {
+// Words only: a number, time or price in a tag couldn't be checked, so a tag with a digit is dropped.
+function cleanTag(tag: unknown): string | null {
+  if (typeof tag !== "string") return null;
+  const words = tag.replace(/\s+/g, " ").trim().replace(/[.!,:;]+$/, "");
+  return words && words.length <= 28 && words.split(" ").length <= 3 && !/[\d$]/.test(words) ? words : null;
+}
+
+export function cleanDetails(items: unknown, address: unknown, sourceText: string, tag?: unknown): Details | null {
   const out: Item[] = [];
   const seen = new Set<string>();
   for (const raw of Array.isArray(items) ? items : []) {
@@ -52,7 +60,9 @@ export function cleanDetails(items: unknown, address: unknown, sourceText: strin
   }
   const place = typeof address === "string" ? address.replace(/\s+/g, " ").trim().slice(0, 120) : "";
   const cleanAddress = place && addressInText(place, sourceText) ? place : null;
-  return out.length || cleanAddress ? { items: out, address: cleanAddress } : null;
+  const about = cleanTag(tag);
+  if (!out.length && !cleanAddress && !about) return null;
+  return { items: out, address: cleanAddress, ...(about ? { tag: about } : {}) };
 }
 
 export function money(amount: number): string {

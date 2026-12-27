@@ -84,7 +84,7 @@ export default async function AdminPage() {
       <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
         <Wordmark href="/dashboard" />
         <Link href="/dashboard" className="text-sm text-muted transition-colors hover:text-ink">
-          Back to briefing
+          Back to the app
         </Link>
       </header>
       <main className="mx-auto max-w-3xl px-6 pb-24 pt-8">

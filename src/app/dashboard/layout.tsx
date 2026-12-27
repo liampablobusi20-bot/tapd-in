@@ -2,7 +2,6 @@ import { logout } from "@/lib/actions/auth";
 import { createClient } from "@/lib/supabase/server";
 import { Wordmark, btnSecondary, eyebrow } from "@/components/ui";
 import { NavLinks } from "./nav-links";
-import { getConfig } from "@/lib/inbox/config-store";
 import { trialState } from "@/lib/inbox/trial";
 import { billingConfigured } from "@/lib/billing/stripe";
 import { PausedScreen, TrialBanner } from "./trial-notices";
@@ -24,7 +23,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
     : { data: null };
   const enabled = Boolean(profile?.inbox_enabled);
   const state = trialState(profile ?? {}, nowMs());
-  const config = user && enabled ? await getConfig(user.id) : null;
   const billing = billingConfigured();
 
   return (
@@ -33,7 +31,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-5">
           <Wordmark href="/dashboard" />
           <nav className="flex items-center gap-6 text-sm">
-            {enabled && state.state !== "paused" && <NavLinks showPeople={config?.features.people ?? true} />}
+            {enabled && state.state !== "paused" && <NavLinks />}
             <form action={logout}>
               <button type="submit" className="text-muted transition-colors hover:text-ink">
                 Log out

@@ -28,7 +28,8 @@ export type ActivityEvent =
   | "trial_changed"
   | "urgent_alerts_off"
   | "data_deleted"
-  | "weekly_email_sent";
+  | "weekly_email_sent"
+  | "assistant_asked";
 
 const WORDS: Record<ActivityEvent, string> = {
   signed_in: "Signed in",
@@ -59,6 +60,7 @@ const WORDS: Record<ActivityEvent, string> = {
   urgent_alerts_off: "Urgent alerts turned off",
   data_deleted: "All message data was deleted",
   weekly_email_sent: "Briefing emailed",
+  assistant_asked: "Asked Tapd In a question",
 };
 
 export function describeActivity(event: string, detail?: string | null): string {

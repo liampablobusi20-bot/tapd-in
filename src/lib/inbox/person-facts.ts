@@ -1,8 +1,8 @@
-// Turns a person's messages into what the screens show: the badge and preview line on the People list, the fact
-// cards, and the lines of the invoice sheet. Pure, so the real pages and the sample preview share it.
+// Turns a person's messages into the badge and tab on the People list, and the lines of the invoice sheet.
+// Pure, so the real pages and the sample preview share it.
 
-import { money, type Details } from "@/lib/inbox/details";
-import { whenLabel } from "@/lib/inbox/events";
+import { chipsFor, chipText, dollarAmounts, guessWord, type ChipMessage } from "@/lib/inbox/chips";
+import type { Details } from "@/lib/inbox/details";
 
 export type Facts = {
   details?: Details | null;
@@ -12,33 +12,24 @@ export type Facts = {
   event_status?: string | null;
 };
 
-export type FactMessage = Facts & { id: string; source: string; summary: string | null; received_at: string };
+export type FactMessage = Facts &
+  ChipMessage & { id: string; source: string; summary: string | null; received_at: string };
 
 const NEW_WINDOW_MS = 3 * 86_400_000;
 
-export const hasEvent = (m: Facts) => Boolean(m.event_title && m.event_start && m.event_status !== "dismissed");
-export const hasFacts = (m: Facts) => Boolean(m.details?.items.length || m.details?.address || hasEvent(m));
-
-// "Mulch · $100", "Walkthrough · Thu, Dec 24 · 2 PM", or an address.
-export function headline(m: Facts): string | null {
-  const items = m.details?.items ?? [];
-  if (items.length) {
-    const [first] = items;
-    const rest = items.length - 1;
-    return `${first.label}${first.amount === null ? "" : ` · ${money(first.amount)}`}${rest ? ` and ${rest} more` : ""}`;
-  }
-  if (hasEvent(m)) return `${m.event_title} · ${whenLabel(m.event_start as string, m.event_end ?? null)}`;
-  return m.details?.address ?? null;
+// What an invoice could use from one message. A message with no listed items still offers any price its note states.
+export function billable(m: FactMessage): { label: string; amount: number | null }[] {
+  if (m.details?.items.length) return m.details.items;
+  return dollarAmounts(m.summary ?? "").map((amount) => ({ label: m.details?.tag ?? guessWord(m), amount }));
 }
 
-// For one person: how many messages arrived since they were last opened, and the newest fact to show.
+// For one person: how many messages arrived since they were last opened, and the tab for the newest one.
 // Someone never opened counts the last three days, so the first visit isn't a wall of badges.
 export function badgeFor(mine: FactMessage[], seenAt: string | null, nowMs: number): { fresh: number; preview: string | null } {
   const since = seenAt ? Date.parse(seenAt) : nowMs - NEW_WINDOW_MS;
   const newest = [...mine].sort((a, b) => Date.parse(b.received_at) - Date.parse(a.received_at));
   const unseen = newest.filter((m) => Date.parse(m.received_at) > since);
-  const fromUnseen = unseen.map(headline).find(Boolean);
-  return { fresh: unseen.length, preview: fromUnseen ?? (unseen[0] ? unseen[0].summary : (newest.map(headline).find(Boolean) ?? null)) };
+  return { fresh: unseen.length, preview: newest[0] ? chipText(chipsFor(newest[0])[0]) : null };
 }
 
 // The calendar day in Arizona, as YYYY-MM-DD.

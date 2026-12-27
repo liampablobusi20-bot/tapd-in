@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { field } from "@/components/ui";
 
-// fresh: messages since this person was last opened. preview: the newest thing worth knowing.
-export type PersonRow = { key: string; name: string; meta: string; waiting: number; fresh: number; preview: string | null };
+// fresh: messages since this person was last opened. preview: the tab for the newest one ("Meeting 12:45").
+export type PersonRow = { key: string; name: string; meta: string; waiting: number; fresh: number; preview: string | null; urgent?: boolean };
 
 const FIRST = 25;
 
@@ -39,13 +39,25 @@ export function PeopleList({ people, hrefBase = "/dashboard/people/" }: { people
                 )}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-medium">{p.name}</span>
-                {p.preview && <span className={`block truncate text-sm ${p.fresh > 0 ? "font-medium text-ink" : "text-muted"}`}>{p.preview}</span>}
-                <span className={`block truncate text-muted ${p.preview ? "text-xs" : "text-sm"}`}>{p.meta}</span>
+                <span className="flex items-baseline justify-between gap-3">
+                  <span className="truncate font-medium">{p.name}</span>
+                  <span className="flex-none text-xs text-faint">{p.meta}</span>
+                </span>
+                <span className="mt-1.5 flex items-center justify-between gap-3">
+                  {p.preview && (
+                    <span
+                      className={`truncate rounded-full px-3 py-1 text-sm font-medium ${
+                        p.urgent ? "bg-alert-soft text-alert" : p.fresh > 0 ? "bg-accent text-paper" : "bg-accent-soft text-ink"
+                      }`}
+                    >
+                      {p.preview}
+                    </span>
+                  )}
+                  {p.waiting > 0 && (
+                    <span className="ml-auto flex-none text-xs font-medium text-accent">{p.waiting > 1 ? `${p.waiting} waiting` : "Waiting on you"}</span>
+                  )}
+                </span>
               </span>
-              {p.waiting > 0 && (
-                <span className="flex-none rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">{p.waiting} waiting</span>
-              )}
             </Link>
           </li>
         ))}

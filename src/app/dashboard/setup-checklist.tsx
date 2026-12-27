@@ -21,7 +21,7 @@ function Step({ done, title, children }: { done: boolean; title: string; childre
   );
 }
 
-// Shown on an empty briefing: the three things to do, with what is already done ticked.
+// Shown before anything has arrived: the three things to do, with what is already done ticked.
 export function SetupChecklist({ connected, topics, texts }: { connected: boolean; topics: boolean; texts: boolean }) {
   return (
     <div className="mt-14 rounded-3xl border border-line bg-card p-8 sm:p-12">
@@ -46,7 +46,7 @@ export function SetupChecklist({ connected, topics, texts }: { connected: boolea
           .
         </Step>
         <Step done={texts} title="Add your customers, team and suppliers (optional)">
-          Only texts from people you pick are ever sent.{" "}
+          Only texts from people you pick are kept.{" "}
           <Link href="/dashboard/settings" className="underline underline-offset-4">
             Add people
           </Link>

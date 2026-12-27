@@ -111,7 +111,6 @@ export function ConfigForm({ userId, config }: { userId: string; config: Account
   const [pending, start] = useTransition();
   const [result, setResult] = useState<{ ok: boolean; lines: string[] } | null>(null);
   const feats: [keyof AccountConfig["features"], string][] = [
-    ["people", "People page"],
     ["waitingOnYou", "Waiting on you"],
     ["owedToYou", "Owed to you"],
     ["meetingBriefs", "Meeting briefs"],

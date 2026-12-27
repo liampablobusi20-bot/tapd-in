@@ -64,7 +64,7 @@ export default function IphoneCheatSheetPage() {
           <section className="rounded-2xl border border-line bg-card px-5 py-4 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">
             <h2 className="text-sm font-semibold tracking-tight">Test it</h2>
             <p className="mt-1 text-sm leading-relaxed text-muted print:text-xs">
-              Ask someone on your list to text you. Within a minute or two &quot;Last text received&quot; changes in Tapd In, and the text shows in your briefing.
+              Ask someone on your list to text you. Within a minute or two &quot;Last text received&quot; changes in Tapd In, and the text shows under People.
             </p>
           </section>
           <section className="rounded-2xl border border-line bg-card px-5 py-4 print:break-inside-avoid print:rounded-lg print:px-3 print:py-2">

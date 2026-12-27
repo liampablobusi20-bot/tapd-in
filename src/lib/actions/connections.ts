@@ -29,5 +29,5 @@ export async function disableMeetingBriefs(id: string) {
   if (error) throw new Error(error.message);
   await logActivity(user.id, "meeting_briefs_off");
   revalidatePath("/dashboard/settings");
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }

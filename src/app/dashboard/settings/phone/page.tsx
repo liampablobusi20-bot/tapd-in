@@ -21,7 +21,7 @@ const steps = [
   { title: "Add what they said", body: "Add another Text field. Key: text. For the value choose Content. The two fields must be different: Sender for from, Content for text." },
   { title: "Save it", body: "Name it Tapd In texts and tap Done. You should see one automation in your list." },
   { title: "Check it's connected", body: "Tap the play button once. It should answer No text was sent. That is the good result: your phone reached Tapd In and only the message was missing. A different error usually means the pasted address is wrong." },
-  { title: "Test it", body: "Ask someone on your list to text you. Within a minute, \"Last text received\" above should change and the text will appear in your briefing. A text from someone not on your list will not appear anywhere. That is the point." },
+  { title: "Test it", body: "Ask someone on your list to text you. Within a minute, \"Last text received\" above should change and the text will appear under People. A text from someone not on your list will not appear anywhere. That is the point." },
 ];
 
 export default async function PhoneGuidePage() {
@@ -87,7 +87,7 @@ export default async function PhoneGuidePage() {
       <p className={`${eyebrow} mt-8`}>Texts</p>
       <h1 className="mt-4 font-display text-5xl leading-[1.02] tracking-tight sm:text-6xl">Set up texts on your iPhone</h1>
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        About ten minutes, once. After that, texts from the people on your list show up in your briefing on their own. Your iPhone sends Tapd In the
+        About ten minutes, once. After that, texts from the people on your list show up under People on their own. Your iPhone sends Tapd In the
         texts it gets, and Tapd In immediately discards any that aren&apos;t from someone on your list: not saved, not summarized, not sent to
         the AI. For people on your list, the text is held only until it&apos;s summarized, then deleted. We keep a short summary.
       </p>
@@ -141,7 +141,7 @@ export default async function PhoneGuidePage() {
         <h2 className="text-lg font-semibold tracking-tight">When someone new texts you</h2>
         <p className="mt-3 text-muted">
           Add them to the list in Settings, with their number and their name exactly as it appears in your Contacts. That&apos;s all: their next text will show up in
-          your briefing, and nothing on your phone needs to change. Texts from anyone not on the list are discarded.
+          Tapd In, and nothing on your phone needs to change. Texts from anyone not on the list are discarded.
         </p>
       </section>
 

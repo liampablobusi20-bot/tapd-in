@@ -150,7 +150,7 @@ export async function nameTextNumber(handleRaw: string, nameRaw: string) {
     .eq("owner_id", user.id)
     .eq("source", "sms")
     .eq("sender_address", handle);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }
 
 export async function setTextSuggestions(on: boolean) {
@@ -158,7 +158,7 @@ export async function setTextSuggestions(on: boolean) {
   const { error } = await supabase.from("users").update({ text_suggestions: on }).eq("id", user.id);
   if (error) throw new Error(error.message);
   revalidatePath("/dashboard/settings");
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }
 
 // Add: the number joins the list under a name. Ignore: it stops being suggested.
@@ -184,7 +184,7 @@ export async function resolveSuggestion(id: string, action: "add" | "ignore", na
     await supabase.from("inbox_text_suggestions").update({ status: "ignored" }).eq("id", id).eq("owner_id", user.id);
   }
   revalidatePath("/dashboard/settings");
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }
 
 export type ModeResult = { ok: true } | { ok: false; error: string };

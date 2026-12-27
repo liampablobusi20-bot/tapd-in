@@ -46,7 +46,7 @@ export async function addCategory(formData: FormData) {
     sort_order: count ?? 0,
   });
   if (error) throw new Error(error.message);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   revalidatePath("/dashboard/settings");
 }
 
@@ -71,7 +71,7 @@ export async function addSuggestedTopics() {
     .from("inbox_categories")
     .insert(SUGGESTED_TOPICS.map((t, i) => ({ owner_id: user.id, name: t.name, description: t.description, sort_order: i })));
   if (error) throw new Error(error.message);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   revalidatePath("/dashboard/settings");
 }
 
@@ -83,7 +83,7 @@ export async function deleteCategory(id: string) {
     .eq("id", id)
     .eq("owner_id", user.id);
   if (error) throw new Error(error.message);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   revalidatePath("/dashboard/settings");
 }
 
@@ -93,7 +93,7 @@ export async function deleteInboxMessage(id: string) {
   const admin = createAdminClient();
   const { error } = await admin.from("inbox_messages").delete().eq("id", id).eq("owner_id", user.id);
   if (error) throw new Error(error.message);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
   revalidatePath("/dashboard/settings");
 }
 
@@ -127,7 +127,7 @@ export async function resolveWaiting(id: string) {
     .eq("id", id)
     .eq("owner_id", user.id);
   if (error) throw new Error(error.message);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }
 
 // "Got it": the owner has what was promised (or no longer needs it).
@@ -139,7 +139,7 @@ export async function markDelivered(id: string) {
     .eq("id", id)
     .eq("owner_id", user.id);
   if (error) throw new Error(error.message);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }
 
 // "Not an event": the owner doesn't want this suggestion. It leaves the list and nothing is added anywhere.
@@ -151,5 +151,5 @@ export async function dismissEvent(id: string) {
     .eq("id", id)
     .eq("owner_id", user.id);
   if (error) throw new Error(error.message);
-  revalidatePath("/dashboard");
+  revalidatePath("/dashboard", "layout");
 }
