@@ -8,8 +8,12 @@ import { messagesFor, isWaiting, groupPeople, type PersonMessage } from "@/lib/i
 import { DoneButton, GotItButton } from "../../inbox-forms";
 import { nudgeLink, owedLabel, owedState, phoenixToday } from "@/lib/inbox/owed";
 import { CatchMeUpButton } from "../../texts-forms";
+import { MarkSeen } from "../mark-seen";
+import { PersonFactsView } from "../person-facts-view";
+import type { Facts } from "@/lib/inbox/person-facts";
 
 const ninetyDaysAgo = () => new Date(Date.now() - 90 * 86_400_000).toISOString();
+const clock = () => Date.now();
 const daysSince = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000));
 const dateLabel = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Phoenix" });
@@ -43,6 +47,17 @@ export default async function PersonPage({ params }: { params: Promise<{ key: st
   if (mine.length === 0) notFound();
 
   const person = groupPeople(mine, formatPhone)[0];
+  // Read separately: without the database change for these, the page shows everything else as before.
+  const [{ data: factRows }, { data: mark }] = await Promise.all([
+    supabase
+      .from("inbox_messages")
+      .select("id, details, event_title, event_start, event_end, event_status")
+      .in("id", mine.slice(0, 200).map((m) => m.id)),
+    supabase.from("inbox_person_marks").select("billed_at").eq("person_key", key).maybeSingle(),
+  ]);
+  const facts = new Map(((factRows ?? []) as (Facts & { id: string })[]).map((f) => [f.id, f]));
+  const address = mine.find((m) => m.sender_address)?.sender_address ?? null;
+  const contact = address ? (address.includes("@") ? address : formatPhone(address)) : null;
   const waiting = mine.filter(isWaiting).reverse();
   const today = phoenixToday();
   const owedBy = mine.filter((m) => m.promise && !m.promise_resolved_at).reverse();
@@ -78,6 +93,17 @@ export default async function PersonPage({ params }: { params: Promise<{ key: st
       <div className="mt-8">
         <CatchMeUpButton personKey={key} />
       </div>
+      <MarkSeen personKey={key} />
+      {factRows && (
+        <PersonFactsView
+          personKey={key}
+          billTo={person.name}
+          contact={contact === person.name ? null : contact}
+          messages={mine.map((m) => ({ ...m, ...facts.get(m.id) }))}
+          billedAt={(mark?.billed_at as string | null | undefined) ?? null}
+          nowMs={clock()}
+        />
+      )}
 
       {waiting.length > 0 && (
         <section className="mt-12">

@@ -1,6 +1,8 @@
 "use server";
 
 import Anthropic from "@anthropic-ai/sdk";
+import { revalidatePath } from "next/cache";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { requireInboxOwner } from "@/lib/inbox/require-owner";
 import { messagesFor } from "@/lib/inbox/people";
 import { summarizePersonNotes } from "@/lib/inbox/conversation-summary";
@@ -32,4 +34,27 @@ export async function catchMeUp(key: string): Promise<CatchUpResult> {
   const name = mine[mine.length - 1].sender_name ?? "this person";
   const summary = await summarizePersonNotes(new Anthropic(), name, notes);
   return summary ? { summary } : { error: "Couldn't catch you up. Try again." };
+}
+
+// Opening a person clears their "new" badge. A failure here only leaves the badge showing, so it stays quiet.
+export async function markPersonSeen(key: string) {
+  const { user } = await requireInboxOwner();
+  if (!key || key.length > 200) return;
+  const { error } = await createAdminClient()
+    .from("inbox_person_marks")
+    .upsert({ owner_id: user.id, person_key: key, seen_at: new Date().toISOString() }, { onConflict: "owner_id,person_key" });
+  if (error) console.error("Seen mark not saved:", error.message);
+  else revalidatePath("/dashboard/people");
+}
+
+// "Billed": the next invoice sheet for this person starts from now.
+export async function markPersonBilled(key: string): Promise<{ ok: boolean }> {
+  const { user } = await requireInboxOwner();
+  if (!key || key.length > 200) return { ok: false };
+  const { error } = await createAdminClient()
+    .from("inbox_person_marks")
+    .upsert({ owner_id: user.id, person_key: key, billed_at: new Date().toISOString() }, { onConflict: "owner_id,person_key" });
+  if (error) return { ok: false };
+  revalidatePath(`/dashboard/people/${encodeURIComponent(key)}`);
+  return { ok: true };
 }

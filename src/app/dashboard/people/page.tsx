@@ -4,10 +4,12 @@ import { createClient } from "@/lib/supabase/server";
 import { eyebrow } from "@/components/ui";
 import { formatPhone } from "@/lib/inbox/texts";
 import { formatRelativeTime } from "@/lib/format-relative-time";
-import { groupPeople } from "@/lib/inbox/people";
+import { groupPeople, messagesFor } from "@/lib/inbox/people";
+import { badgeFor, type Facts } from "@/lib/inbox/person-facts";
 import { PeopleList } from "./people-list";
 
 const ninetyDaysAgo = () => new Date(Date.now() - 90 * 86_400_000).toISOString();
+const clock = () => Date.now();
 
 export default async function PeoplePage() {
   const supabase = await createClient();
@@ -25,11 +27,28 @@ export default async function PeoplePage() {
     .order("received_at", { ascending: false })
     .limit(2000);
 
-  const people = groupPeople(data ?? [], formatPhone).map((p) => ({
+  // Read separately: if the database change for these hasn't been run yet, the list still works without them.
+  const [{ data: factRows }, { data: marks }] = await Promise.all([
+    supabase
+      .from("inbox_messages")
+      .select("id, details, event_title, event_start, event_end, event_status")
+      .eq("status", "processed")
+      .gte("received_at", ninetyDaysAgo())
+      .order("received_at", { ascending: false })
+      .limit(2000),
+    supabase.from("inbox_person_marks").select("person_key, seen_at"),
+  ]);
+  const facts = new Map(((factRows ?? []) as (Facts & { id: string })[]).map((f) => [f.id, f]));
+  const seen = new Map((marks ?? []).map((m) => [m.person_key as string, m.seen_at as string | null]));
+  const messages = (data ?? []).map((m) => ({ ...m, ...facts.get(m.id) }));
+
+  const people = groupPeople(messages, formatPhone).map((p) => ({
     key: p.key,
     name: p.name,
     waiting: p.waiting,
     meta: `${p.channels.join(" · ")} · ${formatRelativeTime(p.lastAt)}`,
+    // No badges until the seen marks can be read, or nothing would ever clear them.
+    ...(marks ? badgeFor(messagesFor(messages, p.key) as typeof messages, seen.get(p.key) ?? null, clock()) : { fresh: 0, preview: null }),
   }));
 
   return (

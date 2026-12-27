@@ -13,6 +13,8 @@ export type DeleteDataResult = { ok: true } | { ok: false; error: string };
 // records hold only a date, and are kept so a briefing isn't sent twice.
 const TABLES = [
   "inbox_messages",
+  // Keyed by a person's name or number.
+  "inbox_person_marks",
   "inbox_text_contacts",
   "inbox_text_names",
   "inbox_text_keys",

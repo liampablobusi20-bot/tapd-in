@@ -39,7 +39,7 @@ export async function triageWithModel(
       .filter((block): block is Anthropic.TextBlock => block.type === "text")
       .map((block) => block.text)
       .join("\n");
-    const triage = parseTriage(text, categories);
+    const triage = parseTriage(text, categories, `${message.subject ?? ""}\n${message.body}`);
     if (!triage) return null;
     return {
       triage,
@@ -181,6 +181,11 @@ export async function processPending(limit = BATCH) {
           .update({ event_title: triage.event.title, event_start: triage.event.start, event_end: triage.event.end, event_status: "suggested" })
           .eq("id", row.id);
         if (eventError) console.error("Suggested event not saved:", eventError.message);
+      }
+      // Saved on its own for the same reason.
+      if (triage.details) {
+        const { error: detailsError } = await supabase.from("inbox_messages").update({ details: triage.details }).eq("id", row.id);
+        if (detailsError) console.error("Message details not saved:", detailsError.message);
       }
       tally.processed++;
     } else if (row.attempts + 1 >= MAX_ATTEMPTS) {
