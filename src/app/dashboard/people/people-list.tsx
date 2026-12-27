@@ -43,10 +43,10 @@ export function PeopleList({ people, hrefBase = "/dashboard/people/" }: { people
                   <span className="truncate font-medium">{p.name}</span>
                   <span className="flex-none text-xs text-faint">{p.meta}</span>
                 </span>
-                <span className="mt-1.5 flex items-center justify-between gap-3">
+                <span className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                   {p.preview && (
                     <span
-                      className={`truncate rounded-full px-3 py-1 text-sm font-medium ${
+                      className={`line-clamp-2 min-w-0 rounded-2xl px-3 py-1 text-sm font-medium leading-snug ${
                         p.urgent ? "bg-alert-soft text-alert" : p.fresh > 0 ? "bg-accent text-paper" : "bg-accent-soft text-ink"
                       }`}
                     >

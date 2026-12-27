@@ -20,7 +20,7 @@ const NEW_WINDOW_MS = 3 * 86_400_000;
 // What an invoice could use from one message. A message with no listed items still offers any price its note states.
 export function billable(m: FactMessage): { label: string; amount: number | null }[] {
   if (m.details?.items.length) return m.details.items;
-  return dollarAmounts(m.summary ?? "").map((amount) => ({ label: m.details?.tag ?? guessWord(m), amount }));
+  return dollarAmounts(m.summary ?? "").map((amount) => ({ label: m.details?.title ?? guessWord(m), amount }));
 }
 
 // For one person: how many messages arrived since they were last opened, and the tab for the newest one.

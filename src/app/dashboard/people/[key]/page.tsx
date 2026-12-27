@@ -9,6 +9,7 @@ import { DoneButton, GotItButton, RemoveButton } from "../../inbox-forms";
 import { nudgeLink, owedLabel, owedState, phoenixToday } from "@/lib/inbox/owed";
 import { CatchMeUpButton, NameNumber } from "../../texts-forms";
 import { MarkSeen } from "../mark-seen";
+import { FillTitles } from "../fill-titles";
 import { InvoiceBlock } from "../person-facts-view";
 import { MessageLine } from "../message-line";
 import { Ask } from "../ask";
@@ -86,6 +87,7 @@ export default async function PersonPage({ params }: { params: Promise<{ key: st
         </div>
       )}
       <MarkSeen personKey={key} />
+      {mine.some((m) => m.summary && !m.details?.title) && <FillTitles />}
 
       {waiting.length > 0 && (
         <section className="mt-8">

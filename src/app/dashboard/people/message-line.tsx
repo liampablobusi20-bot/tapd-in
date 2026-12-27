@@ -7,7 +7,7 @@ const dateLabel = (iso: string) => new Date(iso).toLocaleDateString("en-US", { m
 
 const tones = { plain: "text-faint", accent: "font-medium text-accent", alert: "font-medium text-alert" };
 
-// One message as small tabs ("Meeting 12:45", "Mulch $100"). Tapping it opens the context: the short note,
+// One message as small tabs ("Patio walkthrough 12:45", "Mulch $100"). Tapping it opens the context: the short note,
 // where and when, and what can be done about it.
 export function MessageLine({
   m,
@@ -32,7 +32,7 @@ export function MessageLine({
         <summary className="flex cursor-pointer list-none items-center gap-3 py-3.5 [&::-webkit-details-marker]:hidden">
           <span className="flex min-w-0 flex-1 flex-wrap gap-2">
             {chipsFor(m).map((chip, i) => (
-              <span key={i} className="rounded-full bg-accent-soft px-3.5 py-1.5 text-[15px] font-medium leading-tight">
+              <span key={i} className="rounded-2xl bg-accent-soft px-3.5 py-1.5 text-[15px] font-medium leading-snug">
                 {chipText(chip)}
               </span>
             ))}

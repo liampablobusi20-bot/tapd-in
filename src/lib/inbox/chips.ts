@@ -1,6 +1,6 @@
-// The small tabs a message shows as: one to three words and, when there is one, the time or price
-// ("Meeting 12:45", "Mulch $100"). Pure, so the real pages and the sample preview share it.
-// Messages sorted before tags existed get their words from the short summary.
+// The small tabs a message shows as: what it is about and, when there is one, the time or price
+// ("Patio walkthrough 12:45", "Mulch $100"). Pure, so the real pages and the sample preview share it.
+// Until an older message has a title, its tab is guessed from the short summary.
 
 import { money, type Details } from "@/lib/inbox/details";
 
@@ -85,17 +85,25 @@ export function guessWord(m: ChipMessage): string {
 export const hasEvent = (m: ChipMessage) => Boolean(m.event_title && m.event_start && m.event_status !== "dismissed");
 
 export function chipsFor(m: ChipMessage): Chip[] {
+  const title = m.details?.title ?? null;
+  const items = m.details?.items ?? [];
   const chips: Chip[] = [];
   if (hasEvent(m)) {
     // "Walkthrough with Dana" is already on Dana's page, so the name goes.
-    chips.push({ label: shortLabel((m.event_title as string).split(/\s+with\s+/i)[0]), figure: eventFigure(m.event_start as string) });
+    chips.push({ label: title ?? shortLabel((m.event_title as string).split(/\s+with\s+/i)[0]), figure: eventFigure(m.event_start as string) });
   }
-  for (const item of m.details?.items ?? []) {
-    chips.push({ label: shortLabel(item.label), figure: item.amount === null ? null : money(item.amount) });
+  for (const item of items) {
+    if (item.amount === null) continue;
+    const label = shortLabel(item.label);
+    // A price with no clear item borrows the message's title, so it never reads just "Amount $500".
+    chips.push({ label: label === "Amount" ? (title ?? guessWord(m)) : label, figure: money(item.amount) });
   }
   if (chips.length === 0) {
     const [amount] = dollarAmounts(m.summary ?? "");
-    chips.push({ label: m.details?.tag ?? guessWord(m), figure: amount ? money(amount) : timeInText(m.summary ?? "") });
+    const figure = amount ? money(amount) : timeInText(m.summary ?? "");
+    if (title) chips.push({ label: title, figure });
+    else if (items.length) chips.push(...items.map((item) => ({ label: shortLabel(item.label), figure: null })));
+    else chips.push({ label: guessWord(m), figure });
   }
   return chips.slice(0, MAX_CHIPS);
 }

@@ -6,6 +6,10 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { requireInboxOwner } from "@/lib/inbox/require-owner";
 import { messagesFor } from "@/lib/inbox/people";
 import { summarizePersonNotes } from "@/lib/inbox/conversation-summary";
+import { pausedOwnerIds } from "@/lib/inbox/access";
+import { guessWord } from "@/lib/inbox/chips";
+import type { Details } from "@/lib/inbox/details";
+import { TITLE_BATCH, writeTitles } from "@/lib/inbox/titles";
 
 export type CatchUpResult = { summary: string } | { error: string };
 
@@ -57,4 +61,39 @@ export async function markPersonBilled(key: string): Promise<{ ok: boolean }> {
   if (error) return { ok: false };
   revalidatePath(`/dashboard/people/${encodeURIComponent(key)}`);
   return { ok: true };
+}
+
+// Gives a title to messages that don't have one yet, a few batches at a time.
+export async function addMissingTitles() {
+  const { supabase, user } = await requireInboxOwner();
+  if ((await pausedOwnerIds([user.id])).has(user.id)) return;
+  const { data } = await supabase
+    .from("inbox_messages")
+    .select("id, summary, needs_reply, promise, details")
+    .eq("owner_id", user.id)
+    .eq("status", "processed")
+    .gte("received_at", new Date(Date.now() - 90 * 86_400_000).toISOString())
+    .order("received_at", { ascending: false })
+    .limit(2000);
+  type Row = { id: string; summary: string | null; needs_reply: boolean | null; promise: string | null; details: Details | null };
+  const missing = ((data ?? []) as Row[]).filter((m) => m.summary && !m.details?.title).slice(0, TITLE_BATCH * 3);
+  if (missing.length === 0) return;
+
+  const client = new Anthropic();
+  const admin = createAdminClient();
+  let saved = 0;
+  for (let start = 0; start < missing.length; start += TITLE_BATCH) {
+    const batch = missing.slice(start, start + TITLE_BATCH);
+    const titles = await writeTitles(client, batch.map((m) => m.summary as string));
+    if (!titles) break;
+    for (const [i, m] of batch.entries()) {
+      // A plain word stands in when no usable title came back, so the same message isn't asked about forever.
+      const title = titles[i] ?? guessWord(m);
+      const details: Details = { items: m.details?.items ?? [], address: m.details?.address ?? null, title };
+      const { error } = await admin.from("inbox_messages").update({ details }).eq("id", m.id).eq("owner_id", user.id);
+      if (error) console.error("Title not saved:", error.message);
+      else saved++;
+    }
+  }
+  if (saved) revalidatePath("/dashboard", "layout");
 }

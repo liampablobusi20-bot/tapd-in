@@ -13,6 +13,7 @@ import { MeetingBriefs } from "../meeting-briefs";
 import { SetupChecklist } from "../setup-checklist";
 import { PeopleList } from "./people-list";
 import { Ask } from "./ask";
+import { FillTitles } from "./fill-titles";
 
 const ninetyDaysAgo = () => new Date(Date.now() - 90 * 86_400_000).toISOString();
 const clock = () => Date.now();
@@ -72,6 +73,7 @@ export default async function PeoplePage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-10 sm:py-14">
       <h1 className="font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl">People</h1>
+      {messages.some((m) => m.summary && !m.details?.title) && <FillTitles />}
 
       {needsReconnect && (
         <a href="/api/connect/microsoft/start" className="mt-6 block rounded-2xl bg-alert-soft px-5 py-3 text-sm font-medium text-alert">

@@ -2,8 +2,12 @@
 // invoice outline built from the ones the owner ticks. No imports, so it is easy to test.
 
 export type Item = { label: string; amount: number | null };
-// tag: one to three words saying what the message is about ("Gate code"), for the small tab it shows as.
-export type Details = { items: Item[]; address: string | null; tag?: string };
+// title: a few words naming the subject ("Question about subscription payment"), shown as the message's tab.
+export type Details = { items: Item[]; address: string | null; title?: string };
+
+// What the AI is told a title should be, both when a message arrives and when an older one is labeled.
+export const TITLE_RULE =
+  "a specific title of 2 to 6 words that tells this message apart from others by naming its actual subject, such as 'Question about Gmail setup', 'Question about subscription payment', 'Company revenue question' or 'Reschedule patio walkthrough'. Never only a general word like 'Question', 'Payment', 'Meeting' or 'Update'. No numbers, times, dates or prices.";
 
 const MAX_ITEMS = 8;
 const MAX_AMOUNT = 10_000_000;
@@ -32,14 +36,14 @@ function addressInText(address: string, text: string): boolean {
   return words.length > 0 && words.some((w) => haystack.includes(w));
 }
 
-// Words only: a number, time or price in a tag couldn't be checked, so a tag with a digit is dropped.
-function cleanTag(tag: unknown): string | null {
-  if (typeof tag !== "string") return null;
-  const words = tag.replace(/\s+/g, " ").trim().replace(/[.!,:;]+$/, "");
-  return words && words.length <= 28 && words.split(" ").length <= 3 && !/[\d$]/.test(words) ? words : null;
+// Words only: a number, time or price in a title couldn't be checked, so a title with a digit is dropped.
+export function cleanTitle(title: unknown): string | null {
+  if (typeof title !== "string") return null;
+  const words = title.replace(/\s+/g, " ").trim().replace(/[.!?,:;]+$/, "");
+  return words && words.length <= 60 && words.split(" ").length <= 8 && !/[\d$]/.test(words) ? words : null;
 }
 
-export function cleanDetails(items: unknown, address: unknown, sourceText: string, tag?: unknown): Details | null {
+export function cleanDetails(items: unknown, address: unknown, sourceText: string, title?: unknown): Details | null {
   const out: Item[] = [];
   const seen = new Set<string>();
   for (const raw of Array.isArray(items) ? items : []) {
@@ -60,9 +64,9 @@ export function cleanDetails(items: unknown, address: unknown, sourceText: strin
   }
   const place = typeof address === "string" ? address.replace(/\s+/g, " ").trim().slice(0, 120) : "";
   const cleanAddress = place && addressInText(place, sourceText) ? place : null;
-  const about = cleanTag(tag);
+  const about = cleanTitle(title);
   if (!out.length && !cleanAddress && !about) return null;
-  return { items: out, address: cleanAddress, ...(about ? { tag: about } : {}) };
+  return { items: out, address: cleanAddress, ...(about ? { title: about } : {}) };
 }
 
 export function money(amount: number): string {
