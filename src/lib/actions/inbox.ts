@@ -141,15 +141,3 @@ export async function markDelivered(id: string) {
   if (error) throw new Error(error.message);
   revalidatePath("/dashboard", "layout");
 }
-
-// "Not an event": the owner doesn't want this suggestion. It leaves the list and nothing is added anywhere.
-export async function dismissEvent(id: string) {
-  const { user } = await requireInboxOwner();
-  const { error } = await createAdminClient()
-    .from("inbox_messages")
-    .update({ event_status: "dismissed" })
-    .eq("id", id)
-    .eq("owner_id", user.id);
-  if (error) throw new Error(error.message);
-  revalidatePath("/dashboard", "layout");
-}

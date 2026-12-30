@@ -13,7 +13,7 @@ import { FillTitles } from "../fill-titles";
 import { InvoiceBlock } from "../person-facts-view";
 import { MessageLine } from "../message-line";
 import { Ask } from "../ask";
-import { phoenixDay, type Facts } from "@/lib/inbox/person-facts";
+import { type Facts } from "@/lib/inbox/person-facts";
 
 const ninetyDaysAgo = () => new Date(Date.now() - 90 * 86_400_000).toISOString();
 const clock = () => Date.now();
@@ -64,11 +64,10 @@ export default async function PersonPage({ params }: { params: Promise<{ key: st
   const rest = mine.filter((m) => !listed.has(m.id));
   const now = clock();
   const today = phoenixToday();
-  const day = phoenixDay(new Date(now).toISOString());
   const FIRST = 12;
 
   const line = (m: Message) => (
-    <MessageLine key={m.id} m={m} today={day} tone={m.importance === "urgent" ? "alert" : "plain"}>
+    <MessageLine key={m.id} m={m} tone={m.importance === "urgent" ? "alert" : "plain"}>
       <RemoveButton id={m.id} kind="message" label="Not business" />
     </MessageLine>
   );
@@ -97,7 +96,7 @@ export default async function PersonPage({ params }: { params: Promise<{ key: st
               const days = daysSince(m.received_at);
               const reply = replyFor(m);
               return (
-                <MessageLine key={m.id} m={m} today={day} tone="accent" side={days === 0 ? "Today" : `${days} ${days === 1 ? "day" : "days"}`}>
+                <MessageLine key={m.id} m={m} tone="accent" side={days === 0 ? "Today" : `${days} ${days === 1 ? "day" : "days"}`}>
                   <DoneButton id={m.id} />
                   {reply && (
                     <a href={reply} className="font-medium text-ink transition-opacity hover:opacity-70">
@@ -120,7 +119,7 @@ export default async function PersonPage({ params }: { params: Promise<{ key: st
               const state = owedState(m.promise_due, today);
               const nudge = nudgeLink(m, m.promise ?? "", m.promise_due, today);
               return (
-                <MessageLine key={m.id} m={m} today={day} tone={state.state === "late" ? "alert" : "plain"} side={owedLabel(state, m.promise_due)}>
+                <MessageLine key={m.id} m={m} tone={state.state === "late" ? "alert" : "plain"} side={owedLabel(state, m.promise_due)}>
                   <GotItButton id={m.id} />
                   {nudge && (
                     <a href={nudge} className="font-medium text-ink transition-opacity hover:opacity-70">

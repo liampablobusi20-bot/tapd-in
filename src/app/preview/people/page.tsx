@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eyebrow } from "@/components/ui";
-import { badgeFor, phoenixDay, type FactMessage } from "@/lib/inbox/person-facts";
+import { badgeFor, type FactMessage } from "@/lib/inbox/person-facts";
 import { PeopleList } from "@/app/dashboard/people/people-list";
 import { InvoiceBlock } from "@/app/dashboard/people/person-facts-view";
 import { MessageLine } from "@/app/dashboard/people/message-line";
@@ -22,7 +22,6 @@ export default async function PreviewPage({ searchParams }: { searchParams: Prom
   const now = clock();
   const people = sample(now);
   const person = key ? people[key] : undefined;
-  const today = phoenixDay(new Date(now).toISOString());
 
   const lines = (title: string, messages: FactMessage[], accent = false) =>
     messages.length > 0 && (
@@ -30,7 +29,7 @@ export default async function PreviewPage({ searchParams }: { searchParams: Prom
         <p className={`${eyebrow} ${accent ? "text-accent" : ""}`}>{title}</p>
         <ul className={`mt-3 divide-y divide-line rounded-3xl border bg-card px-5 sm:px-6 ${accent ? "border-accent/25" : "border-line"}`}>
           {messages.map((m) => (
-            <MessageLine key={m.id} m={m} today={today} demo side={accent ? "Today" : undefined} tone={accent ? "accent" : "plain"} />
+            <MessageLine key={m.id} m={m} side={accent ? "Today" : undefined} tone={accent ? "accent" : "plain"} />
           ))}
         </ul>
       </section>

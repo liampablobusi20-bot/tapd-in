@@ -1,4 +1,3 @@
-import { DismissEventButton } from "../inbox-forms";
 import { chipsFor, chipText, hasEvent } from "@/lib/inbox/chips";
 import { whenLabel } from "@/lib/inbox/events";
 import type { FactMessage } from "@/lib/inbox/person-facts";
@@ -13,16 +12,12 @@ export function MessageLine({
   m,
   side,
   tone = "plain",
-  today,
-  demo = false,
   children,
 }: {
   m: FactMessage;
   // What shows at the right of the row: a date, or how long it has waited.
   side?: string;
   tone?: keyof typeof tones;
-  today: string;
-  demo?: boolean;
   // Buttons for this row (Done, Reply and so on).
   children?: React.ReactNode;
 }) {
@@ -54,17 +49,6 @@ export function MessageLine({
             <span>
               {m.source === "sms" ? "Texted" : "Emailed"} {dateLabel(m.received_at)}
             </span>
-            {/* A meeting that has already happened has nothing left to add. */}
-            {hasEvent(m) && (m.event_start as string).slice(0, 10) >= today && (
-              <>
-                <form method="post" action={demo ? undefined : `/api/events/${m.id}/ics`}>
-                  <button type={demo ? "button" : "submit"} className="font-medium text-ink underline underline-offset-4">
-                    {m.event_status === "added" ? "Add again" : "Add to calendar"}
-                  </button>
-                </form>
-                {!demo && m.event_status !== "added" && <DismissEventButton id={m.id} />}
-              </>
-            )}
             {children}
           </div>
         </div>

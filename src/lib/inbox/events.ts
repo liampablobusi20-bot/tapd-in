@@ -1,6 +1,5 @@
-// Suggested calendar events: checking what the AI proposed, and turning one into a calendar file the owner
-// opens in whichever calendar they already use. Times are Arizona local time (it has no daylight saving).
-// Nothing here talks to a calendar service: the owner's tap is the permission.
+// Dates and times found in messages: checking what the AI proposed and wording it for the page.
+// Times are Arizona local time (it has no daylight saving).
 
 export type SuggestedEvent = { title: string; start: string; end: string | null };
 
@@ -71,62 +70,4 @@ export function whenLabel(start: string, end: string | null): string {
   if (!DATETIME.test(start)) return `${day} · all day`;
   if (end && DATETIME.test(end) && end.slice(0, 10) === start.slice(0, 10)) return `${day} · ${clock(start)} to ${clock(end)}`;
   return `${day} · ${clock(start)}`;
-}
-
-const ics = (text: string) => text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
-
-// Lines longer than 75 bytes are folded onto the next line, as the format requires.
-function fold(line: string): string {
-  const encoder = new TextEncoder();
-  if (encoder.encode(line).length <= 75) return line;
-  const parts: string[] = [];
-  let current = "";
-  for (const ch of line) {
-    const limit = parts.length === 0 ? 75 : 74;
-    if (encoder.encode(current + ch).length > limit) {
-      parts.push(current);
-      current = ch;
-    } else current += ch;
-  }
-  parts.push(current);
-  return parts.join("\r\n ");
-}
-
-const stamp = (value: string) => value.replace(/[-:]/g, "");
-
-export function buildIcs(event: { id: string; title: string; start: string; end: string | null; note?: string | null }, nowMs: number = Date.now()): string {
-  const timed = DATETIME.test(event.start);
-  const startMs = localMs(event.start);
-  if (startMs === null) throw new Error("Bad event time");
-  const lines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Tapd In//Suggested event//EN",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    "BEGIN:VTIMEZONE",
-    "TZID:America/Phoenix",
-    "BEGIN:STANDARD",
-    "DTSTART:19700101T000000",
-    "TZOFFSETFROM:-0700",
-    "TZOFFSETTO:-0700",
-    "TZNAME:MST",
-    "END:STANDARD",
-    "END:VTIMEZONE",
-    "BEGIN:VEVENT",
-    `UID:${event.id}@tapdin.tech`,
-    `DTSTAMP:${new Date(nowMs).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "")}`,
-    `SUMMARY:${ics(event.title)}`,
-  ];
-  if (timed) {
-    const endValue = event.end ?? fromLocalMs(startMs + 3_600_000, true);
-    lines.push(`DTSTART;TZID=America/Phoenix:${stamp(event.start)}00`, `DTEND;TZID=America/Phoenix:${stamp(endValue)}00`);
-  } else {
-    // An all-day event ends the day after it starts.
-    const endDay = event.end ?? fromLocalMs(startMs + DAY_MS, false);
-    lines.push(`DTSTART;VALUE=DATE:${stamp(event.start)}`, `DTEND;VALUE=DATE:${stamp(endDay)}`);
-  }
-  if (event.note) lines.push(`DESCRIPTION:${ics(event.note.slice(0, 500))}`);
-  lines.push("END:VEVENT", "END:VCALENDAR");
-  return lines.map(fold).join("\r\n") + "\r\n";
 }
